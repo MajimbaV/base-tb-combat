@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Teste Turn Based Battle</title>
+</head>
+
+<template id="template-charStat">
+    <div class="charStat">
+        <div class="charStat-icon-container">
+            <h3 class="charName"></h3>
+            <!-- <img class= "charStat-icon" src="" alt=""> -->
+        </div>
+        <div class="charStat-gauge">
+            <div class="charStat-gauge-health">
+                <label for="charHealth-label">HP</label>
+                <span class="charHealth-value">100</span>
+            </div>
+
+            <div class="charHealthBar-container">
+                <progress class="charHealthBar" value="100" max="100"></progress>
+            </div>
+
+        </div>
+    </div>
+</template>
+
+
+<body>
+    <main>
+        <div class="character-stats">
+            
+        </div>
+
+
+        <div class="actions-buttons-container">
+            <button id="attack-button">Atacar</button>
+            <button id="item-button">Item</button>
+            <button id="block-button">Defender</button>
+            <button id="end-turn-button">Pular Turno</button>
+        </div>
+
+        <div class="container-dialog">
+            <div class="dialog-title"><span>Log de Eventos</span> <span id="turn-count">(Turno: 1)</span></div>
+            <div class="dialog-content">
+            </div>
+        </div>
+    </main>
+</body>
+<script type="module" src="main.js"></script>
+</html>

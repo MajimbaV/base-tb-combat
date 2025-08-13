@@ -1,0 +1,50 @@
+.character-stats{
+    display: flex;
+    flex-direction: row;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.charStat{
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    padding: 10px;
+    background-color: #fff;
+}
+
+
+.container-dialog {
+    border: 1px solid black;
+    border-radius: 5px;
+    padding: 10px;
+    margin: 10px 0;
+    width: 500px;
+    background-color: #f9f9f9;
+}
+
+.dialog-title {
+    font-weight: bold;
+    margin-bottom: 5px;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 5px;
+}
+
+.dialog-content {
+    height: 300px;
+    overflow-y: auto;
+}
+
+.damage {
+    color: red;
+    font-weight: bold;
+}
+
+.system {
+    color: blue;
+    font-style: italic;
+}
+
+.action {
+    color: green;
+    font-weight: bold;
+}
