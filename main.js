@@ -1,8 +1,8 @@
-import { Game } from '/js/game.js'
-import { HUD } from '/js/hud.js'
-import { Player } from '/js/player.js'
-import { Enemy } from '/js/enemy.js'
-import { Action } from "/js/action.js";
+import { Game } from './js/game.js'
+import { HUD } from './js/hud.js'
+import { Player } from './js/player.js'
+import { Enemy } from './js/enemy.js'
+import { Action } from "./js/action.js";
 
 
 const enemyActions = [
