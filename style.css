@@ -1,3 +1,31 @@
+body{
+    color: white;
+    background-color: black;
+}
+
+.action-button{
+    background-color: black;
+    border: 1px solid #ff7f27;
+    color: #ff7f27;
+    text-transform: uppercase;
+    cursor: pointer;
+    padding: 10px 15px;
+    transition: background-color, border, color, 0.3s;
+}
+
+.action-button:hover{
+    background-color: #555;
+    border: 1px solid #fffe01;
+    color: #fffe01;
+}
+
+.action-button:disabled{
+    background-color: #333;
+    border: 1px solid #555;
+    color: #777;
+    cursor: not-allowed;
+}
+
 .character-stats{
     display: flex;
     flex-direction: row;
@@ -5,21 +33,57 @@
     margin: 20px 0;
 }
 
+
 .charStat{
-    border: 1px solid #ccc;
+    border: 2px solid #ccc;
     border-radius: 5px;
     padding: 10px;
-    background-color: #fff;
+    width: 200px;
 }
 
+progress.charHealthBar, progress.charSpecialBar{ 
+  -webkit-appearance: none;
+  appearance: none;
+
+  border: none;
+
+  width: 90%;
+  overflow: hidden;
+}
+
+progress.charHealthBar::-webkit-progress-bar{
+  background-color: #f50000;
+}
+
+progress.charHealthBar::-webkit-progress-value{
+  background-color: #18fa2b;
+  transition: width 0.3s ease-in-out;
+}
+
+progress.charSpecialBar::-webkit-progress-bar{
+  background-color: #3d3939;
+}
+
+progress.charSpecialBar::-webkit-progress-value{
+  background-color: #fa7e18;
+  transition: width 0.3s ease-in-out;
+}
+
+.enemyStat{
+    color: white;
+    background-color: #490303;
+}
+
+.enemyStat  .charStat-gauge-special, .enemyStat  .charSpecialBar-container {
+    visibility: hidden;
+}
 
 .container-dialog {
-    border: 1px solid black;
+    border: 1px solid #f9f9f9;
     border-radius: 5px;
     padding: 10px;
     margin: 10px 0;
     width: 500px;
-    background-color: #f9f9f9;
 }
 
 .dialog-title {
@@ -35,16 +99,16 @@
 }
 
 .damage {
-    color: red;
+    color: rgb(255, 53, 53);
     font-weight: bold;
 }
 
 .system {
-    color: blue;
+    color: rgb(61, 61, 255);
     font-style: italic;
 }
 
 .action {
-    color: green;
+    color: rgb(61, 255, 61);
     font-weight: bold;
 }
