@@ -37,6 +37,6 @@ export class Character {
 
     attack(target) {
         const attackAction = new Action('Attack', 0, 'damage', target, 0, this.attackPower);
-        attackAction.procAction(this);
+        return attackAction.procAction(this);
     }
 }

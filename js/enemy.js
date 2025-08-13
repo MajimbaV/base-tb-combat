@@ -8,7 +8,6 @@ export class Enemy extends Character {
 
     randomAction(actors) {
         const action = this.skills[Math.floor(Math.random() * this.skills.length)];
-        action.procAction(this, actors)
-
+        return action.procAction(this, actors)
     }
 }

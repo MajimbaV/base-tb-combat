@@ -13,6 +13,7 @@ export class Action {
 
     getRandomPlayerTarget(actors) {
         const players = actors.filter(actor => actor.type === 'player' && actor.isAlive());
+        console.log(players);
         const target = players[Math.floor(Math.random() * players.length)];
 
         return target;
@@ -27,28 +28,40 @@ export class Action {
 
 
     procAction(user, actors){
+        let chosen_target = this.target
+
         if(this.target === 'player_random') {
-            this.target = this.getRandomPlayerTarget(actors);
+            chosen_target = this.getRandomPlayerTarget(actors);
         } else if(this.target === 'enemy_random') {
-            this.target = this.getRandomEnemyTarget(actors);
+            chosen_target = this.getRandomEnemyTarget(actors);
         } else if(this.target === 'self') {
-            this.target = user;
+            chosen_target = user;
         }
 
-        HUD.addEventLog('action', `${user.name} usou ${this.actionName} em ${this.target.name}.`);
+        if(user.type === 'player') {
+            if(this.cost > user.sp) {
+                HUD.addEventLog('error', `${user.name} não tem SP suficiente para usar ${this.actionName}.`);
+                return 0;
+            }
+            user.reduceSP(this.cost);
+        }
+
+        HUD.addEventLog('action', `${user.name} usou ${this.actionName} em ${chosen_target.name}.`);
+
 
         switch(this.effect) {
             case 'damage':
-                this.target.takeDamage(this.value);
-                break;
+                chosen_target.takeDamage(this.value);
+                return 1;
             case 'heal':
-                this.target.healDamage(this.value);
-                break;
+                chosen_target.healDamage(this.value);
+                return 1;
             case 'defense':
-                this.target.defensePower += this.value;
-                break;
+                chosen_target.defensePower += this.value;
+                return 1;
             default:
                 console.error('Tipo de ação desconhecido:', this.effect);
+                return 0;
         }
 
         

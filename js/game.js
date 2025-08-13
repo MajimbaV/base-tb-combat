@@ -33,7 +33,7 @@ export class Game {
         
         HUD.renderButtons(this);
         HUD.addEventLog('system', 'O jogo começou!');
-        HUD.addEventLog('system', `É o turno do ${this.currentActor.name}.`);
+        HUD.addEventLog('system', `É o turno de ${this.currentActor.name}.`);
     }
 
     checkWin(){
@@ -78,8 +78,9 @@ export class Game {
                 HUD.disableInputs();
                 HUD.addEventLog('system', `É o turno de ${this.currentActor.name}.`);
                 setTimeout(() => {
-                    this.currentActor.randomAction(this.actors);
-                    this.changeActor();
+                    if(this.currentActor.randomAction(this.actors)){
+                        this.changeActor();
+                    }
                 }, 1000);
             }
         }else{
