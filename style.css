@@ -3,6 +3,32 @@ body{
     background-color: black;
 }
 
+body.screenDamage{
+    animation: screen-damage 0.5s ease-in-out;
+}
+
+body.screenHealing{
+    animation: screen-healing 0.5s ease-in-out;
+}
+
+.header{
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.sound-control{
+    display: inline-flex;
+}
+
+.sound-control > *{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
 .action-button{
     background-color: black;
     border: 1px solid #ff7f27;
@@ -39,6 +65,24 @@ body{
     border-radius: 5px;
     padding: 10px;
     width: 200px;
+
+    transition: border-color, transform 0.3s ease-in-out;
+}
+
+.charStat.acting{
+    border: 2px solid #fffe01;
+}
+
+.charStat.dead{
+    border: 2px solid #ff0000;
+}
+
+.charStat.target-option{
+    transform: translateY(-20px );
+}
+
+.charStat.target-selected{
+    border: 2px solid #00ff00;
 }
 
 progress.charHealthBar, progress.charSpecialBar{ 
@@ -111,4 +155,98 @@ progress.charSpecialBar::-webkit-progress-value{
 .action {
     color: rgb(61, 255, 61);
     font-weight: bold;
+}
+
+#skills-container{
+    position: fixed;
+    right: 30px;
+    top: 80px;
+    max-height: 70vh;
+    background: rgba(30, 30, 40, 0.95);
+    border-radius: 12px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.3);
+    z-index: 100;
+    padding: 24px 18px;
+    color: #fff;
+    display: none;
+}
+
+#skills-container.active{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 10px 0;
+}
+
+.skills-content{
+    display: flex;
+    flex-direction: row;
+}
+
+.skills-content > .skills-list{
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    max-height: 60vh;
+    overflow-y: auto;
+}
+
+.skills-content > .skill-details{
+    width: 200px;
+    margin-left: 20px;
+    font-size: 18px;
+}
+
+.skill-entry{
+    display: flex;
+    gap: 5px;
+    padding: 6px 8px;
+    align-items: center;
+    background-color: black;
+    border: 1px solid #fa7e18;
+    transition: background-color, border, 0.2s;
+}
+
+.skill-entry:hover{
+    background-color: #333;
+    border: 1px solid #fffe01;
+    cursor: pointer;
+}
+
+@keyframes screen-damage {
+    0% { 
+        transform: translate(0, 0); 
+    }
+    25% { 
+        transform: translate(-5px, 0); 
+    }
+    50% { 
+        transform: translate(5px, 0); 
+        background-color: rgb(53, 3, 3);
+    }
+    75% { 
+        transform: translate(-5px, 0); 
+    }
+    100% { 
+        transform: translate(0, 0); 
+    }
+}
+
+
+@keyframes screen-healing {
+    0% { 
+        background-color: black;
+    }
+    25% { 
+        background-color: rgb(13, 53, 3);
+    }
+    50% { 
+        background-color: rgb(27, 114, 6);
+    }
+    75% { 
+         background-color: rgb(13, 53, 3);
+    }
+    100% { 
+        background-color: black;
+    }
 }
