@@ -58,7 +58,7 @@ export class Sound {
             .then(bgmFiles => {
                 if (bgmFiles.length > 0) {
                     const randomFile = bgmFiles[Math.floor(Math.random() * bgmFiles.length)];
-                    this.playBGMusic(`../static/music/${randomFile}`);
+                    this.playBGMusic(`./static/music/${randomFile}`);
                 } else {
                     console.error('No BGM files found.');
                 }
