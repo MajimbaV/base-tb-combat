@@ -48,7 +48,7 @@ export class Action {
 
     getRandomPlayerTarget(actors) {
         const players = actors.filter(actor => actor.type === 'player' && actor.isAlive());
-        const target = players[Math.floor(Math.random() * players.length)];;
+        const target = players[Math.floor(Math.random() * players.length)];
 
         return target;
     }
