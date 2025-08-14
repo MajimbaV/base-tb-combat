@@ -31,14 +31,34 @@
             <div class="charSpecialBar-container">
                 <progress class="charSpecialBar" value="100" max="100"></progress>
             </div>
-
         </div>
     </div>
+</template>
+
+<template id="template-skill-entry">
+    <div class="skill-entry">
+        <h4 class="skill-name"></h4>
+        <div class="skill-cost"><span class="skill-cost-value"></span> SP</div>
+    </div>
+
 </template>
 
 
 <body>
     <main>
+        <div class="header">
+            <h1>Teste Turn Based Battle</h1>
+            <div class="sound-control">
+                <div>
+                    <label for="volume-music">Volume Música</label>
+                    <input type="range" id="volume-music" min="0" max="100" value="0">
+                </div>
+                <div>
+                    <label for="volume-sfx">Volume SFX</label>
+                    <input type="range" id="volume-sfx" min="0" max="100" value="0">
+                </div>
+            </div>
+        </div>
 
         <div class="actions-buttons-container">
             <button id="attack-button" class="action-button">Atacar</button>
@@ -56,6 +76,19 @@
 
         <div class="character-stats">
             
+        </div>
+
+        <div id="skills-container">
+            <h2>Habilidades</h2>
+            <div class="skills-content">
+                <div class="skill-details">
+
+                </div>
+                <div class="skills-list">
+
+                </div>
+            </div>
+
         </div>
     </main>
 </body>

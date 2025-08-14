@@ -1,4 +1,5 @@
 import { HUD } from "./hud.js";
+import { Sound } from "./sound.js";
 
 const gameStates = {
     PLAYER_TURN: 'player_turn',
@@ -30,8 +31,14 @@ export class Game {
         this.actors.forEach(actor => {
             HUD.renderActorsStats(actor);
         });
-        
         HUD.renderButtons(this);
+
+        Sound.playBattleStartSFX();
+        setTimeout(() => {
+            Sound.getRandomBGM();
+        }, 1500);
+
+        HUD.checkActorState(this.currentActor, this.actors);
         HUD.addEventLog('system', 'O jogo começou!');
         HUD.addEventLog('system', `É o turno de ${this.currentActor.name}.`);
     }
@@ -54,7 +61,10 @@ export class Game {
         let nextIndex = (currentIndex + 1) % this.actors.length;
         this.currentActor = this.actors[nextIndex];
         if(!this.currentActor.isAlive()) return this.changeActor(); // Pula atores mortos
-        this.handleTurnStates();
+        HUD.disableInputs();
+        setTimeout(() => {
+            this.handleTurnStates();
+        }, 1000);
     }
 
     handleTurnStates(){
@@ -70,17 +80,15 @@ export class Game {
         this.checkWin();
         if (this.state !== gameStates.GAME_OVER){
             this.addTurnCount();
+            HUD.checkActorState(this.currentActor, this.actors);
             if (this.state === gameStates.PLAYER_TURN) {
                 HUD.enableInputs();
                 HUD.addEventLog('system', `É o turno de ${this.currentActor.name}.`);
             }
             else if (this.state === gameStates.ENEMY_TURN) {
-                HUD.disableInputs();
                 HUD.addEventLog('system', `É o turno de ${this.currentActor.name}.`);
                 setTimeout(() => {
-                    if(this.currentActor.randomAction(this.actors)){
-                        this.changeActor();
-                    }
+                    this.currentActor.randomAction(this);
                 }, 1000);
             }
         }else{

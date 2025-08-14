@@ -1,5 +1,6 @@
 import { HUD } from "./hud.js";
 import { Action } from "./action.js";
+import { Sound } from "./sound.js";
 
 export class Character {
     constructor(type, name, health = 100, attackPower = 5, defensePower = 0, skills = []) {
@@ -17,7 +18,23 @@ export class Character {
     }
 
     getHealthPercentage() {
-        return (this.health / this.maxHealth) * 100;
+        if (typeof this.health !== 'number' || typeof this.maxHealth !== 'number' || this.maxHealth <= 0) {
+            return 0;
+        }
+        const percent = (this.health / this.maxHealth) * 100;
+        return isFinite(percent) ? percent : 0;
+    }
+
+    getSPPercentagem() {
+        if (typeof this.sp !== 'number' || typeof this.maxSP !== 'number' || this.maxSP <= 0) {
+            return 0;
+        }
+        const percent = (this.sp / this.maxSP) * 100;
+        return isFinite(percent) ? percent : 0;
+    }
+
+    getSkills() {
+        return this.skills;
     }
 
     takeDamage(damage) {
@@ -25,6 +42,8 @@ export class Character {
         this.health -= takenDamage;
         if (this.health < 0) this.health = 0;
         HUD.updateActorStats(this);
+        HUD.playScreenDamageAnim();
+        Sound.playDamageSFX();
         HUD.addEventLog('damage', `${this.name} recebeu ${takenDamage} de dano.`);
     }
 
@@ -32,11 +51,13 @@ export class Character {
         this.health += healing;
         if (this.health > this.maxHealth) this.health = this.maxHealth;
         HUD.updateActorStats(this);
+        HUD.playScreenHealingAnim();
+        Sound.playHealSFX();
         HUD.addEventLog('action', `${this.name} recebeu ${healing} de cura.`);
     }
 
-    attack(target) {
-        const attackAction = new Action('Attack', 0, 'damage', target, 0, this.attackPower);
-        return attackAction.procAction(this);
+    attack(game) {
+        const attackAction = new Action('Attack', 0, 'damage', 'enemy', 1, 0, this.attackPower);
+        return attackAction.useAction(this, game);
     }
 }

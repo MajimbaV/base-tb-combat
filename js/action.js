@@ -1,19 +1,53 @@
 import { HUD } from "./hud.js";
+import { Sound } from "./sound.js";
+
+const targetQuantityOptions = {
+    single: 1,
+    multiple: 3
+};
 
 export class Action {
-    constructor(name, cost = 0, effect, target, duration = 0, value = 0, detail = ''){
+    constructor(name, cost = 0, effect, targetType, targetQuantity = "single", duration = 0, value = 0, detail = ''){
         this.actionName = name
         this.cost = cost;
         this.effect = effect;
-        this.target = target;
+        this.targetType = targetType;
+        this.targetQuantity = targetQuantity
         this.duration = duration;
         this.value = value;
         this.detail = detail;
     }
 
+    useAction(user, game){
+        if(user.type === 'player') {
+            if(this.cost > user.sp) {
+                HUD.addEventLog('error', `${user.name} não tem SP suficiente para usar ${this.actionName}.`);
+                return 0;
+            }
+            return this.getTargets(user, game);
+        }
+    }
+
+    async getTargets(user, game) {
+        const actors = game.actors;
+        let targets;
+        if (this.targetType !== 'enemy_random' && this.targetType !== 'player_random' && this.targetType !== 'self') {
+            targets = await HUD.showTargetSelection(actors, this.targetType, this.targetQuantity);
+        } else {
+            if (this.targetType === 'enemy_random') {
+                targets = [this.getRandomEnemyTarget(actors)];
+                console.log(targets);
+            } else if (this.targetType === 'player_random') {
+                targets = [this.getRandomPlayerTarget(actors)];
+            } else if (this.targetType === 'self') {
+                targets = [user];
+            }
+        }
+        return this.procAction(user, game, targets);
+    }
+
     getRandomPlayerTarget(actors) {
         const players = actors.filter(actor => actor.type === 'player' && actor.isAlive());
-        console.log(players);
         const target = players[Math.floor(Math.random() * players.length)];
 
         return target;
@@ -26,38 +60,62 @@ export class Action {
         return target;
     }
 
+    getSoundEffect() {
+        switch (this.effect) {
+            case 'damage':
+                if(this.value > 20) {
+                    return Sound.playBigAttackSFX();
+                } else {
+                    return Sound.playSmallAttackSFX();
+                }
+            case 'heal':
+                return Sound.playSpellSFX();
+            case 'defense':
+                return null;
+            default:
+                return null;
+        }
+    }
 
-    procAction(user, actors){
-        let chosen_target = this.target
+    procAction(user, game, targets){
+        let chosen_targets = targets;
+        console.log(chosen_targets);
 
-        if(this.target === 'player_random') {
-            chosen_target = this.getRandomPlayerTarget(actors);
-        } else if(this.target === 'enemy_random') {
-            chosen_target = this.getRandomEnemyTarget(actors);
-        } else if(this.target === 'self') {
-            chosen_target = user;
+        if(!chosen_targets || chosen_targets.length === 0) {
+            return 0; // Ação não procede por falta de alvo
         }
 
-        if(user.type === 'player') {
-            if(this.cost > user.sp) {
-                HUD.addEventLog('error', `${user.name} não tem SP suficiente para usar ${this.actionName}.`);
-                return 0;
-            }
-            user.reduceSP(this.cost);
-        }
-
-        HUD.addEventLog('action', `${user.name} usou ${this.actionName} em ${chosen_target.name}.`);
+        const chosen_targetsNames = chosen_targets.map(target => target.name).join(", ");
+        HUD.addEventLog('action', `${user.name} usou ${this.actionName} em ${chosen_targetsNames}.`);
 
 
         switch(this.effect) {
             case 'damage':
-                chosen_target.takeDamage(this.value);
+                if(user.type === 'player') {
+                    user.reduceSP(this.cost);
+                }
+
+                chosen_targets.forEach(target => target.takeDamage(this.value));
+                this.getSoundEffect();
+                game.changeActor();
                 return 1;
             case 'heal':
-                chosen_target.healDamage(this.value);
+                if(user.type === 'player') {
+                    user.reduceSP(this.cost);
+                }
+
+                chosen_targets.forEach(target => target.healDamage(this.value));
+                this.getSoundEffect();
+                game.changeActor();
                 return 1;
-            case 'defense':
-                chosen_target.defensePower += this.value;
+            case 'buff':
+                if(user.type === 'player') {
+                    user.reduceSP(this.cost);
+                }
+
+                chosen_targets.forEach(target => target.defensePower += this.value);
+                this.getSoundEffect();
+                game.changeActor();
                 return 1;
             default:
                 console.error('Tipo de ação desconhecido:', this.effect);
@@ -66,7 +124,4 @@ export class Action {
 
         
     }
-
-
-
 }

@@ -6,8 +6,8 @@ export class Enemy extends Character {
         super('enemy', name, health, attackPower, defensePower, skills);
     }
 
-    randomAction(actors) {
+    randomAction(game) {
         const action = this.skills[Math.floor(Math.random() * this.skills.length)];
-        return action.procAction(this, actors)
+        return action.getTargets(this, game)
     }
 }
