@@ -53,7 +53,7 @@ export class Sound {
     }
 
     static getRandomBGM() {
-        fetch('./static/music/musicList.json')
+        fetch('/static/music/musicList.json')
             .then(response => response.json())
             .then(bgmFiles => {
                 if (bgmFiles.length > 0) {
