@@ -67,35 +67,35 @@ export class Sound {
     }
 
     static playBattleStartSFX(){
-        this.playSFX('../static/sounds/snd_battlestart.wav');
+        this.playSFX('./static/sounds/snd_battlestart.wav');
     }
 
     static playMenuHoverSFX(){
-        this.playSFX('../static/sounds/snd_menumove.wav');
+        this.playSFX('./static/sounds/snd_menumove.wav');
     }
 
     static playMenuSelectSFX(){
-        this.playSFX('../static/sounds/snd_select.wav');
+        this.playSFX('./static/sounds/snd_select.wav');
     }
 
     static playDamageSFX() {
-        this.playSFX('../static/sounds/snd_damage.wav');
+        this.playSFX('./static/sounds/snd_damage.wav');
     }
 
     static playSmallAttackSFX() {
-        this.playSFX('../static/sounds/snd_smallswing.wav');
+        this.playSFX('./static/sounds/snd_smallswing.wav');
     }
 
     static playBigAttackSFX() {
-        this.playSFX('../static/sounds/snd_heavyswing.wav');
+        this.playSFX('./static/sounds/snd_heavyswing.wav');
     }
 
     static playSpellSFX() {
-        this.playSFX('../static/sounds/snd_spellcast.wav');
+        this.playSFX('./static/sounds/snd_spellcast.wav');
     }
 
     static playHealSFX() {
-        this.playSFX('../static/sounds/snd_power.wav');
+        this.playSFX('./static/sounds/snd_power.wav');
     }
 }
 
