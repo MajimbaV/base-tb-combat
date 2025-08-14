@@ -71,7 +71,7 @@ export class Action {
             case 'heal':
                 return Sound.playSpellSFX();
             case 'defense':
-                return `null`
+                return null;
             default:
                 return null;
         }
