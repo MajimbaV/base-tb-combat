@@ -6,7 +6,7 @@ import { Action } from "./action.js";
 import { Item } from './item.js';
 
 async function getPlayersData(){
-    const charactersData = "../data/playable_characters.json";
+    const charactersData = "./data/playable_characters.json";
     const response = await fetch(charactersData);
     const playersCharacters = await response.json();
 
@@ -14,7 +14,7 @@ async function getPlayersData(){
 }
 
 async function getEnemyData() {
-    const charactersData = "../data/enemy_characters.json";
+    const charactersData = "./data/enemy_characters.json";
     const response = await fetch(charactersData);
     const enemyCharacters = await response.json();
 
