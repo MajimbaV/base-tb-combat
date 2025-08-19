@@ -2,6 +2,7 @@
 import { Character } from './character.js';
 import { Action } from './action.js';
 import { HUD } from './hud.js';
+import { Sound } from './sound.js';
 
 export class Player extends Character {
     constructor(name, health, sp, attackPower, defensePower, skills) {
@@ -12,8 +13,20 @@ export class Player extends Character {
 
     // Ações específicas aos personagens de jogador
 
+    recoverSP(amount) {
+        this.sp += amount;
+        if (this.sp > this.maxSP) {
+            this.sp = this.maxSP;
+        }
+        HUD.updateActorStats(this);
+        HUD.playScreenHealingAnim();
+        Sound.playHealSFX();
+        HUD.addEventLog('action', `${this.name} recuperou ${amount} de SP`);
+    }
+
     reduceSP(cost) {
         this.sp -= cost;
+        if(this.sp < 0) this.sp = 0;
         HUD.updateActorStats(this);
     }
 
@@ -21,14 +34,10 @@ export class Player extends Character {
         return (this.sp / this.maxSP) * 100;
     }
 
-    randomAction(actors) {
-        const action = this.skills[Math.floor(Math.random() * this.skills.length)];
-        return action.procAction(this, actors)
-    }
-
     block(){
-        const blockAction = new Action('Block', 'defense', 0, `${this.name} se preparou para bloquear ataques.`, 0, this);
-        blockAction.procAction();
+        this.applyCondition('block');
+        this.procConditions();
+        this.recoverSP(5)
+        HUD.addEventLog('action', `${this.name} se preparou para bloquear ataques.`);
     }
-
 }

@@ -97,6 +97,10 @@ export class Sound {
     static playHealSFX() {
         this.playSFX('./static/sounds/snd_power.wav');
     }
+
+    static playItemSFX() {
+        this.playSFX('./static/sounds/snd_item.wav');
+    }
 }
 
 

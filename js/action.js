@@ -7,10 +7,10 @@ const targetQuantityOptions = {
 };
 
 export class Action {
-    constructor(name, cost = 0, effect, targetType, targetQuantity = "single", duration = 0, value = 0, detail = ''){
+    constructor(name, cost = 0, effects = [], targetType, targetQuantity = "single", duration = 0, value = 0, detail = ''){
         this.actionName = name
         this.cost = cost;
-        this.effect = effect;
+        this.effects = effects;
         this.targetType = targetType;
         this.targetQuantity = targetQuantity
         this.duration = duration;
@@ -61,7 +61,7 @@ export class Action {
     }
 
     getSoundEffect() {
-        switch (this.effect) {
+        switch (this.effects[0]) {
             case 'damage':
                 if(this.value > 20) {
                     return Sound.playBigAttackSFX();
@@ -79,7 +79,7 @@ export class Action {
 
     procAction(user, game, targets){
         let chosen_targets = targets;
-        console.log(chosen_targets);
+        let actionSuccess = true;
 
         if(!chosen_targets || chosen_targets.length === 0) {
             return 0; // Ação não procede por falta de alvo
@@ -88,40 +88,37 @@ export class Action {
         const chosen_targetsNames = chosen_targets.map(target => target.name).join(", ");
         HUD.addEventLog('action', `${user.name} usou ${this.actionName} em ${chosen_targetsNames}.`);
 
-
-        switch(this.effect) {
-            case 'damage':
-                if(user.type === 'player') {
-                    user.reduceSP(this.cost);
+        chosen_targets.forEach(target => {
+            this.effects.forEach(effect => {
+                switch(effect) {
+                    case 'damage':
+                        target.takeDamage(this.value);
+                        this.getSoundEffect();
+                        break;
+                    case 'burn':
+                        target.applyCondition('burn', this.duration);
+                        this.getSoundEffect();
+                        break;
+                    case 'heal':
+                        target.healDamage(this.value);
+                        this.getSoundEffect();
+                        break;
+                    case 'defense_buff':
+                        target.applyCondition('defense_buff', this.duration);
+                        this.getSoundEffect();
+                        break;
+                    default:
+                        actionSuccess = false;
+                        console.error('Tipo de ação desconhecido:', this.effects);
                 }
+            });
+        });
 
-                chosen_targets.forEach(target => target.takeDamage(this.value));
-                this.getSoundEffect();
-                game.changeActor();
-                return 1;
-            case 'heal':
-                if(user.type === 'player') {
-                    user.reduceSP(this.cost);
-                }
-
-                chosen_targets.forEach(target => target.healDamage(this.value));
-                this.getSoundEffect();
-                game.changeActor();
-                return 1;
-            case 'buff':
-                if(user.type === 'player') {
-                    user.reduceSP(this.cost);
-                }
-
-                chosen_targets.forEach(target => target.defensePower += this.value);
-                this.getSoundEffect();
-                game.changeActor();
-                return 1;
-            default:
-                console.error('Tipo de ação desconhecido:', this.effect);
-                return 0;
+        if(actionSuccess){
+            if(user.type === 'player') {
+                user.reduceSP(this.cost);
+            }
+            game.changeActor();
         }
-
-        
     }
 }

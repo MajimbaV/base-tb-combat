@@ -10,7 +10,7 @@ const blockButton = document.querySelector('#block-button');
 const turnButton = document.querySelector('#end-turn-button');
 
 const actionsButtons = document.querySelectorAll('.action-button');
-const skillList = document.getElementById("skills-container");
+const extrasList = document.getElementById("extras-container");
 
 
 const dialogContainer = document.querySelector('.container-dialog');
@@ -110,8 +110,8 @@ export class HUD {
         });
 
         attackButton.addEventListener('click', () => {
-            if(skillList.classList.contains("active")) {
-                this.showSkillList()
+            if(extrasList.classList.contains("active")) {
+                this.showExtraList()
             }
             if (game.currentActor.attack(game)) {
                 Sound.playMenuSelectSFX();
@@ -121,39 +121,53 @@ export class HUD {
         skillsButton.addEventListener('click', () => {
             Sound.playMenuSelectSFX();
             this.getSkills(game)
-            this.showSkillList();
+            this.showExtraList();
             this.clearTargetSelectionHandlers();
         });
 
         itemButton.addEventListener('click', () => {
             Sound.playMenuSelectSFX();
-            game.currentActor.healDamage(20);
+            this.getItems(game)
+            this.showExtraList();
+            this.clearTargetSelectionHandlers();
+        });
+
+        blockButton.addEventListener('click', () => {
+            Sound.playMenuSelectSFX();
+            game.currentActor.block();
+            if(extrasList.classList.contains("active")) {
+                this.showExtraList()
+            }
+            console.log(game.currentActor.conditions);
             game.changeActor();
         });
 
         turnButton.addEventListener('click', () => {
             Sound.playMenuSelectSFX();
+            if(extrasList.classList.contains("active")) {
+                this.showExtraList()
+            }
             HUD.addEventLog('system', `Turno do ${game.currentActor.name} pulado.`);
             game.changeActor();
         });
     }
 
     static createSkillEntry(game, skill) {
-        const skillTemplate = document.getElementById("template-skill-entry");
+        const skillTemplate = document.getElementById("template-extra-entry");
         const skillEntry = skillTemplate.content.cloneNode(true);
-        const skillEntryDiv = skillEntry.querySelector(".skill-entry");
-        skillEntryDiv.querySelector(".skill-name").textContent = skill.actionName;
-        skillEntryDiv.querySelector(".skill-cost-value").textContent = skill.cost;
+        const skillEntryDiv = skillEntry.querySelector(".extra-entry");
+        skillEntryDiv.querySelector(".extra-name").textContent = skill.actionName;
+        skillEntryDiv.querySelector(".extra-cost-value").textContent = skill.cost + ' SP';
 
         skillEntryDiv.addEventListener('mouseenter', () => {
-            this.updateSkillDetail(skill);
+            this.updateExtraDetail(skill);
             Sound.playMenuHoverSFX();
         });
 
         skillEntryDiv.addEventListener('click', () => {
             if(skill.useAction(game.currentActor, game)){
                 Sound.playMenuSelectSFX();
-                this.showSkillList();
+                this.showExtraList();
             }
             
         });
@@ -161,20 +175,23 @@ export class HUD {
         return skillEntryDiv;
     }
 
-    static updateSkillDetail(skill){
-        const skillDetails = document.querySelector(".skill-details");
-        skillDetails.innerHTML = `
-            <p>${skill.detail}</p>
-            <p>${skill.effect}</p>
-            <p>${skill.target}</p>
+    static updateExtraDetail(extra){
+        const extraDetails = document.querySelector(".extra-details");
+        extraDetails.innerHTML = `
+            <p>${extra.detail}</p>
+            <p>Efeito: ${extra.effects}</p>
+            <p>Alvos: ${extra.targetQuantity}</p>
         `;
     }
 
     static getSkills(game){
+        const title = document.querySelector("#extras-title");
+        title.textContent = "Habilidades";
+
         const skills = game.currentActor.getSkills();
-        const skillsContainer = document.getElementById("skills-container");
-        const skillsList = skillsContainer.querySelector(".skills-list");
-        skillsList.innerHTML = ""; // Clear previous skills
+        const skillsContainer = document.getElementById("extras-container");
+        const skillsList = skillsContainer.querySelector(".extras-list");
+        skillsList.innerHTML = ""; // Clear previous entries
         skills.forEach(skill => {
             const skillEntry = this.createSkillEntry(game, skill)
             if(game.currentActor.sp < skill.cost){
@@ -184,8 +201,51 @@ export class HUD {
         });
     }
 
-    static showSkillList(){
-        skillList.classList.toggle("active");
+    static createItemEntry(game, item) {
+        const itemTemplate = document.getElementById("template-extra-entry");
+        const itemEntry = itemTemplate.content.cloneNode(true);
+        const itemEntryDiv = itemEntry.querySelector(".extra-entry");
+        itemEntryDiv.querySelector(".extra-name").textContent = item.actionName;
+        itemEntryDiv.querySelector(".extra-cost-value").textContent = item.quantity;
+
+        itemEntryDiv.addEventListener('mouseenter', () => {
+            this.updateExtraDetail(item);
+            Sound.playMenuHoverSFX();
+        });
+
+        itemEntryDiv.addEventListener('click', () => {
+            if(item.useItem(game.currentActor, game)){
+                Sound.playItemSFX();
+                this.showExtraList();
+            }
+
+        });
+
+        return itemEntryDiv;
+    }
+
+    static getItems(game){
+        const title = document.querySelector("#extras-title");
+        title.textContent = "Itens";
+
+        const items = game.inventory;
+        const itemsContainer = document.getElementById("extras-container");
+        const itemsList = itemsContainer.querySelector(".extras-list");
+        itemsList.innerHTML = ""; // Clear previous entries
+
+        if(items.length !== 0) {
+            items.forEach(item => {
+                const itemEntry = this.createItemEntry(game, item)
+                itemsList.appendChild(itemEntry);
+            });
+        }else{
+            const extraDetails = document.querySelector(".extra-details");
+            extraDetails.innerHTML = `<p>Nenhum item encontrado.</p>`;
+        }
+    }
+
+    static showExtraList(){
+        extrasList.classList.toggle("active");
     }
 
     static activeClickHandlers = [];
@@ -256,6 +316,7 @@ export class HUD {
             p.classList.add(event.type)
             dialogContent.appendChild(p);
         }
+        dialogContent.scrollTop = dialogContent.scrollHeight;
     }
 
     static playScreenDamageAnim() {

@@ -157,12 +157,13 @@ progress.charSpecialBar::-webkit-progress-value{
     font-weight: bold;
 }
 
-#skills-container{
+#extras-container{
     position: fixed;
     right: 30px;
     top: 80px;
     max-height: 70vh;
-    background: rgba(30, 30, 40, 0.95);
+    width: 400px;
+    background: rgba(11, 11, 12, 0.95);
     border-radius: 12px;
     box-shadow: 0 4px 24px rgba(0,0,0,0.3);
     z-index: 100;
@@ -171,43 +172,54 @@ progress.charSpecialBar::-webkit-progress-value{
     display: none;
 }
 
-#skills-container.active{
+#extras-container.active{
     display: flex;
     flex-direction: column;
     gap: 10px;
     margin: 10px 0;
 }
 
-.skills-content{
+#extras-container #extras-title{
+    font-size: 25px;
+    font-weight: bold;
+    margin-bottom: 12px;
+    margin-left: 20px;
+}
+
+.extras-content{
     display: flex;
     flex-direction: row;
 }
 
-.skills-content > .skills-list{
+.extras-content > .extras-list{
     display: flex;
     flex-direction: column;
+    align-items: center;
     gap: 5px;
     max-height: 60vh;
+    width: 60%;
     overflow-y: auto;
 }
 
-.skills-content > .skill-details{
-    width: 200px;
+.extras-content > .extra-details{
+    width: 40%;
     margin-left: 20px;
     font-size: 18px;
 }
 
-.skill-entry{
+.extra-entry{
     display: flex;
     gap: 5px;
-    padding: 6px 8px;
+    width: 80%;
+    padding: 5px 10px;
     align-items: center;
+    justify-content: center;
     background-color: black;
     border: 1px solid #fa7e18;
     transition: background-color, border, 0.2s;
 }
 
-.skill-entry:hover{
+.extra-entry:hover{
     background-color: #333;
     border: 1px solid #fffe01;
     cursor: pointer;

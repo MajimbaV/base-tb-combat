@@ -1,0 +1,206 @@
+[
+  {
+    "name": "Hero",
+    "health": 100,
+    "sp": 50,
+    "attackPower": 10,
+    "defensePower": 5,
+    "skills": [
+      {
+        "actionName": "Ataque Rápido",
+        "cost": 5,
+        "effects": ["damage"],
+        "targetType": "enemy",
+        "targetQuantity": 1,
+        "duration": 0,
+        "value": 15,
+        "detail": "Um ataque rápido contra um inimigo."
+      },
+      {
+        "actionName": "Cura",
+        "cost": 10,
+        "effects": ["heal"],
+        "targetType": "player",
+        "targetQuantity": 1,
+        "duration": 0,
+        "value": 20,
+        "detail": "Recupera vida de um aliado."
+      }
+    ]
+  },
+  {
+    "name": "Monster Hero",
+    "health": 120,
+    "sp": 30,
+    "attackPower": 18,
+    "defensePower": 8,
+    "skills": [
+      {
+        "actionName": "Machadada",
+        "cost": 8,
+        "effects": ["damage"],
+        "targetType": "enemy",
+        "targetQuantity": 1,
+        "duration": 0,
+        "value": 25,
+        "detail": "Um ataque poderoso com o machado."
+      },
+      {
+        "actionName": "Grito Intimidante",
+        "cost": 5,
+        "effects": ["defense_buff"],
+        "targetType": "player",
+        "targetQuantity": 1,
+        "duration": 2,
+        "value": 0,
+        "detail": "Aumenta a defesa de um aliado por 2 turnos."
+      },
+      {
+        "actionName": "Rude Buster",
+        "cost": 16,
+        "effects": ["damage"],
+        "targetType": "enemy",
+        "targetQuantity": 1,
+        "duration": 0,
+        "value": 40,
+        "detail": "Um ataque especial devastador."
+      }
+    ]
+  },
+  {
+    "name": "Dark Prince",
+    "health": 80,
+    "sp": 60,
+    "attackPower": 8,
+    "defensePower": 10,
+    "skills": [
+      {
+        "actionName": "Cura Mágica",
+        "cost": 12,
+        "effects": ["heal"],
+        "targetType": "player",
+        "targetQuantity": 1,
+        "duration": 0,
+        "value": 30,
+        "detail": "Recupera bastante vida de um aliado."
+      },
+      {
+        "actionName": "Barreira de Luz",
+        "cost": 10,
+        "effects": ["defense_buff"],
+        "targetType": "player",
+        "targetQuantity": 1,
+        "duration": 3,
+        "value": 0,
+        "detail": "Aumenta a defesa de um aliado por 3 turnos."
+      }
+    ]
+  },
+  {
+    "name": "Cloud",
+    "health": 110,
+    "sp": 40,
+    "attackPower": 16,
+    "defensePower": 7,
+    "skills": [
+      {
+        "actionName": "Corte Cruzado",
+        "cost": 10,
+        "effects": ["damage"],
+        "targetType": "enemy",
+        "targetQuantity": 1,
+        "duration": 0,
+        "value": 22,
+        "detail": "Um corte rápido e preciso."
+      },
+      {
+        "actionName": "Braver",
+        "cost": 14,
+        "effects": ["damage"],
+        "targetType": "enemy",
+        "targetQuantity": 1,
+        "duration": 0,
+        "value": 35,
+        "detail": "Ataque especial com a espada."
+      },
+      {
+        "actionName": "Cura",
+        "cost": 12,
+        "effects": ["heal"],
+        "targetType": "player",
+        "targetQuantity": 1,
+        "duration": 0,
+        "value": 25,
+        "detail": "Recupera vida de um aliado."
+      }
+    ]
+  },
+  {
+    "name": "Robo",
+    "health": 130,
+    "sp": 25,
+    "attackPower": 14,
+    "defensePower": 12,
+    "skills": [
+      {
+        "actionName": "Rocket Punch",
+        "cost": 6,
+        "effects": ["damage"],
+        "targetType": "enemy",
+        "targetQuantity": 1,
+        "duration": 0,
+        "value": 20,
+        "detail": "Soco foguete em um inimigo."
+      },
+      {
+        "actionName": "Cura Laser",
+        "cost": 10,
+        "effects": ["heal"],
+        "targetType": "player",
+        "targetQuantity": 1,
+        "duration": 0,
+        "value": 18,
+        "detail": "Recupera vida de um aliado com laser."
+      },
+      {
+        "actionName": "Uzzi Punch",
+        "cost": 15,
+        "effects": ["damage"],
+        "targetType": "enemy",
+        "targetQuantity": 1,
+        "duration": 0,
+        "value": 38,
+        "detail": "Ataque especial de múltiplos socos."
+      }
+    ]
+  },
+  {
+    "name": "Samui",
+    "health": 100,
+    "sp": 85,
+    "attackPower":  24,
+    "defensePower":  12,
+    "skills": [
+      {
+        "actionName": "Golpe de Gelo",
+        "cost":  2,
+        "effects": ["damage"],
+        "targetType": "enemy",
+        "targetQuantity": 1,
+        "duration": 1,
+        "value": 8,
+        "detail": "Samui rapidamente golpeia usando seus poderes de gelo!"
+      },
+      {
+        "actionName": "Flecha de Gelo",
+        "cost": 15,
+        "effects": ["damage"],
+        "targetType": "enemy",
+        "targetQuantity":  3,
+        "duration": 1, 
+        "value": 18,
+        "detail": "Samui atira uma poderosa flecha de gelo!"
+      }
+    ]
+  }
+]

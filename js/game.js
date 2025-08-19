@@ -9,11 +9,36 @@ const gameStates = {
 }
 
 export class Game {
-    constructor(characters) {
+    constructor(characters, inventory = []) {
         this.state = gameStates.WAITING_ACTION;
         this.actors = characters;
+        this.inventory = inventory;
+        
         this.currentActor = this.actors[0];
         this.turnCount = 0;
+    }
+
+    static maxInventorySize = 10;
+
+    addItem(item) {
+        const existingItem = this.inventory.find(i => i.actionName === item.actionName);
+        if (existingItem) {
+            existingItem.quantity += item.quantity;
+        } else if (this.inventory.length < Game.maxInventorySize) {
+            this.inventory.push(item);
+        }else{
+            HUD.addEventLog('error', 'Inventário cheio! Não é possível adicionar mais itens.');
+        }
+    }
+
+    reduceItem(itemName, quantity) {
+        const item = this.inventory.find(item => item.actionName === itemName);
+        if (item) {
+            item.quantity -= quantity;
+            if (item.quantity <= 0) {
+                this.inventory = this.inventory.filter(item => item.actionName !== itemName);
+            }
+        }
     }
 
     getTurnCount() {
@@ -84,13 +109,16 @@ export class Game {
             if (this.state === gameStates.PLAYER_TURN) {
                 HUD.enableInputs();
                 HUD.addEventLog('system', `É o turno de ${this.currentActor.name}.`);
+                this.currentActor.checkConditions();
             }
             else if (this.state === gameStates.ENEMY_TURN) {
                 HUD.addEventLog('system', `É o turno de ${this.currentActor.name}.`);
+                this.currentActor.checkConditions();
                 setTimeout(() => {
                     this.currentActor.randomAction(this);
                 }, 1000);
             }
+
         }else{
             HUD.disableInputs();
         }

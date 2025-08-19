@@ -3,31 +3,105 @@ import { HUD } from './hud.js'
 import { Player } from './player.js'
 import { Enemy } from './enemy.js'
 import { Action } from "./action.js";
+import { Item } from './item.js';
+
+async function getPlayersData(){
+    const charactersData = "../data/playable_characters.json";
+    const response = await fetch(charactersData);
+    const playersCharacters = await response.json();
+
+    return playersCharacters;
+}
+
+async function getEnemyData() {
+    const charactersData = "../data/enemy_characters.json";
+    const response = await fetch(charactersData);
+    const enemyCharacters = await response.json();
+
+    return enemyCharacters;
+}
 
 
-const enemyActions = [
-    new Action('Ataque Rápido', 5, 'damage', 'player_random', 1, 1, 20, "Um ataque simples, mas efetivo"),
-    new Action('Cura Leve', 10, 'heal', 'self', 1, 1, 10, "Uma cura sútil, capaz de aliviar ferimentos leves"),
-    new Action('Golpe Poderoso', 15, 'damage', 'player_random', 1, 1, 40, "Um ataque devastador, capaz de causar grandes danos"),
-]
+function chooseRandomCharacters(charactersData, number=1) {
+    const randomCharacters = []
+    while(randomCharacters.length < number) {
+        const randomIndex = Math.floor(Math.random() * charactersData.length);
+        if(randomCharacters.includes(charactersData[randomIndex])) continue; // Evita duplicatas
+        randomCharacters.push(charactersData[randomIndex]);
+    }
+    return randomCharacters;
+}
 
-const playerActions = [
-    new Action('Ataque Rápido', 5, 'damage', 'enemy', 1, 1, 20, "Um ataque simples, mas efetivo"),
-    new Action('Cura Leve', 10, 'heal', 'self', 1, 1, 10, "Uma cura sútil, capaz de aliviar ferimentos leves"),
-    new Action('Cura Forte', 20, 'heal', 'self', 1, 1, 35, "Uma cura poderosa, capaz de recuperar ferimentos pesados"),
-    new Action('Golpe Poderoso', 15, 'damage', 'enemy', 2, 1, 40, "Um ataque devastador, capaz de causar grandes danos"),
+function createPlayerParty(characters = []){
+    const party = [];
+
+    characters.forEach(character => {
+        const skills = character.skills.map(skill => new Action(
+            skill.actionName,
+            skill.cost,
+            skill.effects,
+            skill.targetType,
+            skill.targetQuantity,
+            skill.duration,
+            skill.value,
+            skill.detail
+        ));
+        const player = new Player(
+            character.name,
+            character.health,
+            character.sp,
+            character.attackPower,
+            character.defensePower,
+            skills
+        );
+        party.push(player);
+    });
+
+    return party;
+}
+
+
+function createEnemyParty(characters = []){
+    const party = [];
+
+    characters.forEach(character => {
+        const skills = character.skills.map(skill => new Action(
+            skill.actionName,
+            skill.cost,
+            skill.effects,
+            skill.targetType,
+            skill.targetQuantity,
+            skill.duration,
+            skill.value,
+            skill.detail
+        ));
+        const enemy = new Enemy(
+            character.name,
+            character.health,
+            character.attackPower,
+            character.defensePower,
+            skills
+        );
+        party.push(enemy);
+    });
+
+    return party;
+}
+
+const playerItems = [
+    new Item('Poção de Vida', ['heal'], 1, 'player', 1, 0, 30, "Uma poção que restaura 30 HP."),
+    new Item('Poção de Mana', ['recovery'], 1, 'player', 1, 0, 20, "Uma poção que restaura 20 MP."),
+    new Item('Elixir', ['heal', 'recovery'], 1, 'player', 1, 0, 50, "Um elixir que restaura 50 HP e MP."),
 ]
 
 const default_volume = 0;
 
+const pcData = await getPlayersData();
+const enemyData = await getEnemyData();
+const playerParty = createPlayerParty(chooseRandomCharacters(pcData, 3));
+const enemyParty = createEnemyParty(chooseRandomCharacters(enemyData, 2));
 
-const hero = new Player('Kris', 120, 25, 10, 2, playerActions)
-const knight = new Player('Susie', 20, 10, 20, 5, playerActions);
-const prince = new Player('Ralsei', 100, 40, 5, 0, playerActions);
-const blackKnight = new Enemy('Roaring Knight', 200, 25, 5, enemyActions);
-const lancer = new Enemy('Lancer', 60, 10, 2, enemyActions);
-
-const game = new Game([hero, knight, prince, blackKnight, lancer]);
+const game = new Game([...playerParty, ...enemyParty], playerItems);
 
 
 HUD.soundControlInputs(default_volume);

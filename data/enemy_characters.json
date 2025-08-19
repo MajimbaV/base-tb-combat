@@ -1,0 +1,86 @@
+[
+  {
+    "name": "Roaring Knight",
+    "health": 180,
+    "attackPower": 20,
+    "defensePower": 6,
+    "skills": [
+      {
+        "actionName": "Espada Sombria",
+        "cost": 0,
+        "effects": ["damage"],
+        "targetType": "player_random",
+        "targetQuantity": 1,
+        "duration": 0,
+        "value": 30,
+        "detail": "Um ataque sombrio e poderoso."
+      },
+      {
+        "actionName": "Barreira de Trevas",
+        "cost": 0,
+        "effects": ["defense_buff"],
+        "targetType": "enemy_random",
+        "targetQuantity": 1,
+        "duration": 2,
+        "value": 0,
+        "detail": "Aumenta a defesa do Roaring Knight por 2 turnos."
+      }
+    ]
+  },
+  {
+    "name": "Lancer",
+    "health": 90,
+    "attackPower": 12,
+    "defensePower": 3,
+    "skills": [
+      {
+        "actionName": "Ataque de Lança",
+        "cost": 0,
+        "effects": ["damage"],
+        "targetType": "player_random",
+        "targetQuantity": 1,
+        "duration": 0,
+        "value": 18,
+        "detail": "Um ataque direto com a lança."
+      },
+      {
+        "actionName": "Piada Ruim",
+        "cost": 0,
+        "effects": ["defense_buff"],
+        "targetType": "enemy_random",
+        "targetQuantity": 1,
+        "duration": 1,
+        "value": 0,
+        "detail": "Aumenta a defesa de Lancer por 1 turno."
+      }
+    ]
+  },
+  {
+    "name": "Tenna",
+    "health": 70,
+    "attackPower": 10,
+    "defensePower": 4,
+    "skills": [
+      {
+        "actionName": "Ataque Elétrico",
+        "cost": 0,
+        "effects": ["damage"],
+        "targetType": "player_random",
+        "targetQuantity": 1,
+        "duration": 0,
+        "value": 15,
+        "detail": "Um ataque elétrico contra um inimigo."
+      },
+      {
+        "actionName": "Recarga",
+        "cost": 0,
+        "effects": ["heal"],
+        "targetType": "enemy_random",
+        "targetQuantity": 1,
+        "duration": 0,
+        "value": 10,
+        "detail": "Recupera vida de Tenna."
+      }
+    ]
+  }
+]
