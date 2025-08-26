@@ -45,7 +45,8 @@ export class Character {
     }
 
     takeDamage(damage) {
-        const takenDamage = (damage - this.defensePower) < 0 ? 0 : damage - this.defensePower
+        const protectedDamage = Math.floor(damage - (this.defensePower * 0.6));
+        const takenDamage = protectedDamage < 0 ? 0 : protectedDamage;
         this.health -= takenDamage;
         if (this.health < 0) this.health = 0;
         HUD.updateActorStats(this);
@@ -78,12 +79,14 @@ export class Character {
             this.conditions.push({ conditionName:condition, duration:duration });
         }
         HUD.addEventLog('action', `${this.name} recebeu ${condition} por ${duration} rodada(s).`);
-        
+        HUD.playScreenBuffAnim();
+
     }
 
     checkConditions() {
         this.conditions.forEach(condition => {
             if (condition.duration > 0) {
+                this.resetStats();
                 this.procConditions();
                 condition.duration--;
                 if (condition.duration === 0) {

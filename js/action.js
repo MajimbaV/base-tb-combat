@@ -1,10 +1,6 @@
 import { HUD } from "./hud.js";
 import { Sound } from "./sound.js";
 
-const targetQuantityOptions = {
-    single: 1,
-    multiple: 3
-};
 
 export class Action {
     constructor(name, cost = 0, effects = [], targetType, targetQuantity = "single", duration = 0, value = 0, detail = ''){
@@ -31,14 +27,26 @@ export class Action {
     async getTargets(user, game) {
         const actors = game.actors;
         let targets;
-        if (this.targetType !== 'enemy_random' && this.targetType !== 'player_random' && this.targetType !== 'self') {
+
+        console.log('User:', user.type);
+
+        if(user.type === 'enemy') {
+            if(this.targetType === 'player' || this.targetType === 'player_random') {
+                targets = this.getRandomTarget(actors, 'player');
+            } else if(this.targetType === 'enemy' || this.targetType === 'enemy_random') {
+                targets = this.getRandomTarget(actors, 'enemy');
+            } else if(this.targetType === 'self') {
+                targets = [user];
+            }
+        }
+
+        if (user.type === 'player' && this.targetType !== 'enemy_random' && this.targetType !== 'player_random' && this.targetType !== 'self') {
             targets = await HUD.showTargetSelection(actors, this.targetType, this.targetQuantity);
         } else {
             if (this.targetType === 'enemy_random') {
-                targets = [this.getRandomEnemyTarget(actors)];
-                console.log(targets);
+                targets = this.getRandomTarget(actors, 'enemy');
             } else if (this.targetType === 'player_random') {
-                targets = [this.getRandomPlayerTarget(actors)];
+                targets = this.getRandomTarget(actors, 'player');
             } else if (this.targetType === 'self') {
                 targets = [user];
             }
@@ -46,18 +54,15 @@ export class Action {
         return this.procAction(user, game, targets);
     }
 
-    getRandomPlayerTarget(actors) {
-        const players = actors.filter(actor => actor.type === 'player' && actor.isAlive());
-        const target = players[Math.floor(Math.random() * players.length)];
-
-        return target;
-    }
-
-    getRandomEnemyTarget(actors) {
-        const enemies = actors.filter(actor => actor.type === 'enemy' && actor.isAlive());
-        const target = enemies[Math.floor(Math.random() * enemies.length)];
-
-        return target;
+    getRandomTarget(actors, type = 'enemy') {
+        const possible_actors = actors.filter(actor => actor.type === type && actor.isAlive());
+        const targets = []
+        while(targets.length < this.targetQuantity && possible_actors.length > 0) {
+            const randomIndex = Math.floor(Math.random() * possible_actors.length);
+            targets.push(possible_actors[randomIndex]);
+            possible_actors.splice(randomIndex, 1); // Remove o jogador selecionado para evitar duplicatas
+        }
+        return targets;
     }
 
     getSoundEffect() {
@@ -92,7 +97,8 @@ export class Action {
             this.effects.forEach(effect => {
                 switch(effect) {
                     case 'damage':
-                        target.takeDamage(this.value);
+                        const dealedDamage = Math.floor(parseInt(this.value) + parseInt(user.attackPower/2));
+                        target.takeDamage(dealedDamage);
                         this.getSoundEffect();
                         break;
                     case 'burn':
