@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Teste Turn Based Battle</title>
+</head>
+
+<template id="template-charStat">
+    <div class="charStat">
+        <div class="charStat-icon-container">
+            <h3 class="charName"></h3>
+            <!-- <img class= "charStat-icon" src="" alt=""> -->
+        </div>
+        <div class="charStat-gauge">
+            <div class="charStat-gauge-health">
+                <label for="charHealth-label">HP</label>
+                <span class="charHealth-value">100</span>
+            </div>
+
+            <div class="charHealthBar-container">
+                <progress class="charHealthBar" value="100" max="100"></progress>
+            </div>
+
+            <div class="charStat-gauge-special">
+                <label for="charSpecial-label">SP</label>
+                <span class="charSpecial-value">100</span>
+            </div>
+
+            <div class="charSpecialBar-container">
+                <progress class="charSpecialBar" value="100" max="100"></progress>
+            </div>
+        </div>
+    </div>
+</template>
+
+<template id="template-extra-entry">
+    <div class="extra-entry">
+        <h4 class="extra-name"></h4>
+        <div class="extra-cost"><span class="extra-cost-value"></span></div>
+    </div>
+
+</template>
+
+
+<body>
+    <main>
+        <div class="header">
+            <h1>Teste Turn Based Battle</h1>
+            <div class="sound-control">
+                <div>
+                    <label for="volume-music">Volume Música</label>
+                    <input type="range" id="volume-music" min="0" max="100" value="0">
+                </div>
+                <div>
+                    <label for="volume-sfx">Volume SFX</label>
+                    <input type="range" id="volume-sfx" min="0" max="100" value="0">
+                </div>
+            </div>
+        </div>
+
+        <div class="actions-buttons-container">
+            <button id="attack-button" class="action-button">Atacar</button>
+            <button id="skills-button" class="action-button">Habilidades</button>
+            <button id="item-button" class="action-button">Item</button>
+            <button id="block-button" class="action-button">Defender</button>
+            <button id="end-turn-button" class="action-button">Pular Turno</button>
+        </div>
+
+        <div class="container-dialog">
+            <div class="dialog-title"><span>Log de Eventos</span> <span id="turn-count">(Turno: 1)</span></div>
+            <div class="dialog-content">
+            </div>
+        </div>
+
+        <div class="character-stats">
+            
+        </div>
+
+        <div id="extras-container">
+            <h2 id="extras-title">Habilidades</h2>
+            <div class="extras-content">
+                <div class="extra-details">
+
+                </div>
+                <div class="extras-list">
+
+                </div>
+            </div>
+
+        </div>
+    </main>
+</body>
+<script type="module" src="./js/battle.js"></script>
+</html>
