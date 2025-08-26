@@ -1,1 +1,9 @@
-["battle_ruderbuster.ogg", "battle_rudebuster.ogg", "battle_blackknife.ogg", "battle_lancer.ogg", "battle_oldgoat.ogg", "battle_tv.ogg", "battle_monstergirl.ogg"]
+[
+    {"name": "Rude Buster", "file": "battle_rudebuster.ogg"},
+    {"name": "Ruder Buster", "file": "battle_ruderbuster.ogg"},
+    {"name": "Black Knife", "file": "battle_blackknife.ogg"},
+    {"name": "Lancer", "file": "battle_lancer.ogg"},
+    {"name": "Need Help?", "file": "battle_oldgoat.ogg"},
+    {"name": "It's TV Time!", "file": "battle_tv.ogg"},
+    {"name": "Vs. Susie", "file": "battle_monstergirl.ogg"}
+]

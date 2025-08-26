@@ -52,13 +52,28 @@ export class Sound {
         this.volumeSFX = volume;
     }
 
+    static getBGM(musicFile){
+        fetch('static/music/musicList.json')
+            .then(response => response.json())
+            .then(musicList => {
+                const music = musicList.find(m => m.file === musicFile);
+                if (music) {
+                    this.playBGMusic(`./static/music/${music.file}`);
+                } else {
+                    console.error('BGM not found:', musicFile);
+                    this.getRandomBGM();
+                }
+            })
+            .catch(error => console.error('Error loading BGM files:', error));
+    }
+
     static getRandomBGM() {
         fetch('static/music/musicList.json')
             .then(response => response.json())
             .then(bgmFiles => {
                 if (bgmFiles.length > 0) {
                     const randomFile = bgmFiles[Math.floor(Math.random() * bgmFiles.length)];
-                    this.playBGMusic(`./static/music/${randomFile}`);
+                    this.playBGMusic(`./static/music/${randomFile.file}`);
                 } else {
                     console.error('No BGM files found.');
                 }

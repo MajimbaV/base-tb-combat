@@ -60,7 +60,7 @@ export class Game {
 
         Sound.playBattleStartSFX();
         setTimeout(() => {
-            Sound.getRandomBGM();
+            Sound.getBGM(sessionStorage.getItem('battleMusic'));
         }, 1500);
 
         HUD.checkActorState(this.currentActor, this.actors);
