@@ -4,93 +4,191 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
-    <title>Teste Turn Based Battle</title>
+    <title>Lobby</title>
 </head>
 
-<template id="template-charStat">
-    <div class="charStat">
-        <div class="charStat-icon-container">
-            <h3 class="charName"></h3>
-            <!-- <img class= "charStat-icon" src="" alt=""> -->
-        </div>
-        <div class="charStat-gauge">
-            <div class="charStat-gauge-health">
-                <label for="charHealth-label">HP</label>
-                <span class="charHealth-value">100</span>
-            </div>
 
-            <div class="charHealthBar-container">
-                <progress class="charHealthBar" value="100" max="100"></progress>
-            </div>
-
-            <div class="charStat-gauge-special">
-                <label for="charSpecial-label">SP</label>
-                <span class="charSpecial-value">100</span>
-            </div>
-
-            <div class="charSpecialBar-container">
-                <progress class="charSpecialBar" value="100" max="100"></progress>
-            </div>
-        </div>
+<template id="template-character-card">
+    <div class="character-card">
+        <h3>Nome do Membro</h3>
+        <p>HP: 100</p>
+        <p>SP: 50</p>
+        <button class="edit-character" type="button">Editar</button>
     </div>
 </template>
 
-<template id="template-extra-entry">
-    <div class="extra-entry">
-        <h4 class="extra-name"></h4>
-        <div class="extra-cost"><span class="extra-cost-value"></span></div>
-    </div>
 
+<template id="template-skill-form">
+    <div class="skill-form" name="skill-form">
+        <div class="skill-header">
+            <div>
+                <label for="skill-actionName">Nome da Skill:</label>
+                <input type="text" name="skill-actionName" class="skill-actionName" required>
+            </div>
+
+            <div>
+                <label for="skill-cost">Custo (SP):</label>
+                <input type="number" name="skill-cost" class="skill-cost" min="1" value="1">
+            </div>
+        </div>
+
+
+        <div class="skill-effects-container">
+            <label for="skill-effects">Efeito(s):</label>
+            <fieldset name="skill-effects">
+                <div class="skill-effect-list">
+                    <select name="skill-effect-input" class="skill-effect-input" required>
+                        <option value="damage" selected>Dano</option>
+                        <option value="bleed">Sangramento</option>
+                        <option value="burn">Queimadura</option>
+                        <option value="heal">Cura</option>
+                        <option value="defense_buff">Buff Defesa</option>
+                        <option value="attack_buff">Buff Ataque</option>
+                    </select>
+                </div>
+                <button type="button" class="add-effect">Adicionar Efeito</button>
+            </fieldset>
+        </div>
+
+        <div class="skill-proc-container">
+            <label for="skill-duration">Duração (turnos):</label>
+            <input type="number" name="skill-duration" class="skill-duration" min="0" value="0" required>
+
+            <label for="skill-value">Valor:</label>
+            <input type="number" name="skill-value" class="skill-value" min="1" value="1" required>
+
+            <label for="skill-targetType">Tipo de Alvo:</label>
+            <select name="skill-targetType" class="skill-targetType" required>
+                <option value="enemy">Inimigo</option>
+                <option value="player">Aliado</option>
+            </select>
+
+            <label for="skill-targetQuantity">Qtd. de Alvos:</label>
+            <input type="number" name="skill-targetQuantity" class="skill-targetQuantity" min="1" value="1" required>
+        </div>
+
+       
+
+        <label for="skill-detail">Descrição:</label>
+        <input type="text" name="skill-detail" class="skill-detail" required>
+
+        <button type="button" class="remove-skill">Remover Skill</button>
+    </div>
 </template>
 
 
 <body>
+
+        <form id="character-form" class="character-form hidden">
+        <h2>Adicionar Personagem</h2>
+        <label for="char-name">Nome:</label>
+        <input type="text" id="char-name" name="char-name" required>
+
+        <div class="stats-container">
+            <label for="char-health">HP:</label>
+            <label for="char-sp">SP:</label>
+
+            <input type="number" id="char-health" name="char-health" min="1" required>
+            <input type="number" id="char-sp" name="char-sp" min="0">
+        </div>
+
+        <div class="stats-container">
+            <label for="char-attack">Ataque:</label>
+            <label for="char-defense">Defesa:</label>
+
+            <input type="number" id="char-attack" name="char-attack" min="0" required>
+            <input type="number" id="char-defense" name="char-defense" min="0" required>
+        </div>
+
+
+        <fieldset name="skills">
+            <legend>Skills</legend>
+            <div id="skills-list">
+                <!-- Campos para skills serão adicionados dinamicamente via JS -->
+            </div>
+            <button type="button" id="add-skill">Adicionar Skill</button>
+        </fieldset>
+
+        <button type="submit" id="save-character-button">Salvar Personagem</button>
+    </form>
+
     <main>
-        <div class="header">
-            <h1>Teste Turn Based Battle</h1>
-            <div class="sound-control">
-                <div>
-                    <label for="volume-music">Volume Música</label>
-                    <input type="range" id="volume-music" min="0" max="100" value="0">
-                </div>
-                <div>
-                    <label for="volume-sfx">Volume SFX</label>
-                    <input type="range" id="volume-sfx" min="0" max="100" value="0">
-                </div>
-            </div>
-        </div>
+        <h1>Simulador de Batalhas Turn Based</h1>
 
-        <div class="actions-buttons-container">
-            <button id="attack-button" class="action-button">Atacar</button>
-            <button id="skills-button" class="action-button">Habilidades</button>
-            <button id="item-button" class="action-button">Item</button>
-            <button id="block-button" class="action-button">Defender</button>
-            <button id="end-turn-button" class="action-button">Pular Turno</button>
-        </div>
+        <div id="lobby">
+            <h2>Lobby</h2>
+            <p>Bem-vindo ao lobby do jogo!</p>
+            <p>
+                Para iniciar um combate preencha as informações abaixo e 
+                clique no botão para começar a batalha.
+            </p>
 
-        <div class="container-dialog">
-            <div class="dialog-title"><span>Log de Eventos</span> <span id="turn-count">(Turno: 1)</span></div>
-            <div class="dialog-content">
-            </div>
-        </div>
 
-        <div class="character-stats">
-            
-        </div>
+            <p>Escolha os personagens que irão atuar na batalha! Clique nos cards para selecioná-los (ou removê-los).
+                Deixe de escolher para tentar a sorte com personagens aleatórios.
+            </p>
+            <p class="warning">NÃO ESQUEÇA DE SALVAR OS PERSONAGENS CRIADOS!</p>
 
-        <div id="extras-container">
-            <h2 id="extras-title">Habilidades</h2>
-            <div class="extras-content">
-                <div class="extra-details">
 
-                </div>
-                <div class="extras-list">
+            <div id="battle-config">
+                <h2>Configurações da Batalha</h2>
+                <label for="battle-music">
+                    Música de Fundo:
+                    <select name="battle-music" id="battle-music">
+                        <option value="random">Aleatório</option>
+                    </select>
+                </label>
+                <label for="max-party-size">
+                    Tamanho Máximo do Grupo:
+                    <input type="number" id="max-party-size" name="max-party-size" min="0" max="4" value="2">
+                </label>
+                
 
-                </div>
+                <label for="min-enemy-level">
+                    Quantidade de Inimigos:
+                    <input type="number" id="max-enemy-size" name="max-enemy-size" min="0" max="4" value="1">
+                </label>
             </div>
 
+            <form id= "form-characters-selection" action="">
+                <h2>Seleção de Personagens</h2>
+                <div id="actors-container">
+                    <div class="party-actors"> 
+                        <h2> Membros da Equipe</h2>
+                        <div class="characters-container">
+                            <div class="available-characters-container">
+                            </div>
+                            <div class="selected-characters-container">
+                            </div>
+                        </div>
+                        <button class="add-button" id="add-member" type="button">Adicionar Personagem</button>
+                        <div class="import-export-characters">
+                            <a id="download-characters-anchor" href="">Salvar</a>
+                            <label for="upload-characters-input" class="upload-characters-label">Carregar</label>
+                            <input type="file" name="upload-characters-input" id="upload-characters-input" accept=".json"/>
+                        </div>
+
+                    </div>
+                    <div class="enemies-actors"> 
+                        <h2> Inimigos</h2>
+                        <div class="characters-container">
+                            <div class="available-characters-container">
+                            </div>
+                            <div class="selected-characters-container">
+                            </div>
+                        </div>
+                        <button class="add-button" id="add-enemy" type="button">Adicionar Inimigo</button>
+                        <div class="import-export-characters">
+                            <a id="download-enemies-anchor" href="">Salvar</a>
+                            <label for="upload-enemies-input" class="upload-characters-label">Carregar</label>
+                            <input type="file" name="upload-enemies-input" id="upload-enemies-input" accept=".json"/>
+                        </div>
+                    </div>
+                </div>
+                <button class="interactive-button" id="start-button" type="button">INICIAR</button>
+            </form>
         </div>
     </main>
 </body>
-<script type="module" src="./js/main.js"></script>
+<script type="module" src="main.js"></script>
 </html>
