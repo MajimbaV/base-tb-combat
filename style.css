@@ -1,7 +1,290 @@
+@font-face {
+    font-family: 'Determination Sans';
+    src: url('./static/fonts/DTM-Sans.otf');
+    font-weight: normal;
+    font-style: normal;
+}
+
+
 body{
     color: white;
     background-color: black;
+    font-family: 'Determination Sans', sans-serif;
 }
+
+input, button, select, option{
+    font-family: 'Determination Sans', sans-serif;
+}
+
+/* Página de Lobby */
+
+.warning{
+    color: #ff2727;
+}
+
+#battle-config {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+#battle-config input{
+    background-color: transparent;
+    border: none;
+    color: white;
+    min-width: 40px;
+    text-align: center;
+    border-bottom: white 1px solid;
+}
+
+#battle-config > *:not(h2):before{
+    content: '*';
+}
+
+#form-characters-selection{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#actors-container{
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    justify-content: space-around;
+}
+
+#actors-container > *{
+    display: flex;
+    flex-direction: column;
+    width: 30%;
+    height: 600px;
+    text-align: center;
+    justify-content: center;
+    padding: 10px;
+    gap: 10px;
+    border: solid 2px white;
+    border-radius: 5px;
+}
+
+#actors-container > * > *{
+    margin: 10px 0;
+}
+
+.characters-container {
+    display: flex;
+    flex-direction: row;
+    flex: 1 1 0;
+    min-height: 0;
+    align-items: center;
+    justify-content: center;
+}
+
+.characters-container > * {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1 1 0;
+    width: 45%;
+    height: 100%;
+    padding: 10px;
+    overflow-y: auto;
+}
+
+.characters-container > *:nth-child(odd) {
+    border-right: 2px solid white;
+}
+
+.character-card{
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    padding: 10px;
+    width: 80%;
+}
+
+.character-card > *{
+    margin: 5px 0;
+}
+
+.edit-character {
+    background-color: #222;
+    color: #ff7f27;
+    border: 2px solid #ff7f27;
+    padding: 8px 14px;
+    margin-top: 8px;
+    cursor: pointer;
+    font-size: 1em;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: background-color, border, color, 0.3s;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+}
+.edit-character:hover {
+    background-color: #333;
+    color: #fffe01;
+    border: 2px solid #fffe01;
+}
+
+
+.add-button{
+    background-color: #222;
+    border: 1px solid #ff7f27;
+    color: #ff7f27;
+    cursor: pointer;
+    padding: 10px 15px;
+    transition: background-color, border, color, 0.3s;
+}
+
+.interactive-button{
+    background-color: #ff7f27;
+    border: 2px solid #333;
+    color: #333;
+    cursor: pointer;
+    padding: 10px 15px;
+    text-transform: capitalize;
+    transition: background-color, border, color, 0.3s;
+}
+
+.interactive-button:hover{
+    background-color: #fffe01;
+    border: 1px solid #fffe01;
+    color: #555;
+}
+
+.add-button:disabled{
+    background-color: #333;
+    border: 1px solid #555;
+    color: #777;
+    cursor: not-allowed;
+}
+
+.add-button:hover{
+    background-color: #555;
+    border: 1px solid #fffe01;
+    color: #fffe01;
+}
+
+.character-form.hidden {
+    display: none;
+}
+
+.character-form{
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 600px;
+    max-height: 600px;
+    padding: 20px;
+    border: 1px solid #ccc;
+    background-color: black;
+    overflow: auto;
+}
+
+.character-form .stats-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.character-form.enemy-form label[for="char-sp"],
+.character-form.enemy-form input[name="char-sp"] {
+    visibility: hidden;
+}
+
+.character-form:not(.hidden) ~ * {
+    filter: blur(5px);
+    pointer-events: none;
+}
+
+.character-form.hidden ~ * {
+    transition: filter 0.4s ease;
+}
+
+.skill-form{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding: 10px 0;
+    border-top: 1px dashed white;
+}
+
+.skill-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+}
+
+.skill-header > *:nth-child(1) {
+    flex: 4;
+}
+.skill-header > *:nth-child(1) > input {
+    width: 70%;
+}
+
+.skill-header > *:nth-child(even) {
+    flex: 1;
+}
+.skill-header > *:nth-child(2) > input {
+    width: 50%;
+    text-align: center;
+}
+
+.skill-effect-list{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+    max-height: 100px;
+    margin-bottom: 10px;
+    overflow-y: auto;
+}
+
+.skill-proc-container{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 5px;
+}
+
+.import-export-characters{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 10px 16px;
+    margin: 10px 0;
+    border-top: 1px solid white;
+}
+
+.import-export-characters a, .import-export-characters label {
+    color: #ff7f27;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    background: transparent;
+    border: 2px solid #ff7f27;
+    padding: 8px 12px;
+    text-decoration: none;
+    transition: background-color, border, color, 0.3s;
+}
+.import-export-characters a:hover, .import-export-characters label:hover {
+    background-color: #333;
+    color: #fffe01;
+    border: 2px solid #fffe01;
+}
+
+.import-export-characters input[type="file"] {
+    display: none;
+}
+
+
+
+/* Página de Batalha */
 
 body.screenDamage{
     animation: screen-damage 0.5s ease-in-out;
@@ -9,6 +292,10 @@ body.screenDamage{
 
 body.screenHealing{
     animation: screen-healing 0.5s ease-in-out;
+}
+
+body.screenBuff{
+    animation: screen-buff 0.5s ease-in-out;
 }
 
 .header{
@@ -257,6 +544,25 @@ progress.charSpecialBar::-webkit-progress-value{
     }
     75% { 
          background-color: rgb(13, 53, 3);
+    }
+    100% { 
+        background-color: black;
+    }
+}
+
+
+@keyframes screen-buff {
+    0% { 
+        background-color: black;
+    }
+    25% { 
+        background-color: rgb(90, 84, 4);
+    }
+    50% { 
+        background-color: rgb(153, 143, 6);
+    }
+    75% { 
+         background-color: rgb(90, 84, 4);
     }
     100% { 
         background-color: black;
