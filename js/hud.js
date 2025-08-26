@@ -333,6 +333,13 @@ export class HUD {
         }, 500);
     }
 
+    static playScreenBuffAnim() {
+        document.body.classList.add('screenBuff');
+        setTimeout(() => {
+            document.body.classList.remove('screenBuff');
+        }, 500);
+    }
+
     static clearTargetSelectionHandlers() {
         // Remove event listeners
         HUD.activeClickHandlers.forEach(({el, fn}) => {
