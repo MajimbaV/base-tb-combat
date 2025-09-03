@@ -1,3 +1,6 @@
+const tabs = document.querySelectorAll('.tab');
+const tabsContent = document.querySelectorAll('.tab-content');
+
 const characterForm = document.getElementById('character-form');
 
 const addMemberButton = document.getElementById('add-member');
@@ -12,6 +15,35 @@ const downloadCharactersAnchor = document.getElementById('download-characters-an
 const uploadCharactersInput = document.getElementById('upload-characters-input');
 const downloadEnemiesAnchor = document.getElementById('download-enemies-anchor');
 const uploadEnemiesInput = document.getElementById('upload-enemies-input');
+
+
+function initTabs() {
+    tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            const target = tab.dataset.target;
+            setActiveTab(target);
+        });
+    });
+}
+
+function setActiveTab(target){
+    tabs.forEach(tab => {
+        tab.classList.remove('active');
+    });
+    const activeTab = [...tabs].find(tab => tab.dataset.target === target);
+    if (activeTab) {
+        activeTab.classList.add('active');
+    }
+
+    tabsContent.forEach(content => {
+        content.classList.remove('active');
+    });
+    const activeContent = [...tabsContent].find(content => content.id === target);
+    if (activeContent) {
+        activeContent.classList.add('active');
+    }
+}
+
 
 async function getPlayersData(){
     const charactersData = "./data/playable_characters.json";
@@ -56,12 +88,12 @@ function renderAvailableCharacters(characters, type='player') {
         }
        
 
-        cardDiv.addEventListener('click', (event) => handleCharacterSelection(event, type));
+        cardDiv.addEventListener('click', (event) => handleCharacterSelection(event, type, character));
         charactersContainer.appendChild(cardDiv);
     });
 }
 
-function handleCharacterSelection(event, type) {
+function handleCharacterSelection(event, type, character) {
     let maxPartySize = parseInt(maxPartySizeInput.value) || 3;
     let maxEnemySize = parseInt(maxEnemySizeInput.value) || 1;
 
@@ -91,15 +123,19 @@ function handleCharacterSelection(event, type) {
     // Adiciona o personagem à div de selecionados
     const selectedContainer = container.querySelector('.selected-characters-container');
     const selectedCardClone = document.importNode(selectedCard, true);
+    selectedCardClone.querySelector('.edit-character').id = `edit-${character.id}`;
+    selectedCardClone.querySelector('.edit-character').addEventListener('click', (event) =>  {
+        event.stopPropagation();
+        handleEditCharacter(event, character);
+    });
+    selectedCardClone.addEventListener('click', (event) => handleCharacterRemoval(event, type, character));
     selectedContainer.appendChild(selectedCardClone);
-    selectedCardClone.addEventListener('click', (event) => handleCharacterRemoval(event, type));
-
     // Remove o personagem da lista de disponíveis
     selectedCard.remove();
 
 }
 
-function handleCharacterRemoval(event, type = 'player'){
+function handleCharacterRemoval(event, type = 'player', character){
     const removedCard = event.currentTarget;
     const characterName = removedCard.querySelector('h3').textContent;
 
@@ -128,6 +164,11 @@ function handleCharacterRemoval(event, type = 'player'){
     // Adiciona o personagem de volta à lista de disponíveis
     const availableContainer = container.querySelector('.available-characters-container');
     const availableCardClone = document.importNode(removedCard, true);
+    availableCardClone.querySelector('.edit-character').id = `edit-${character.id}`;
+    availableCardClone.querySelector('.edit-character').addEventListener('click', (event) =>  {
+        event.stopPropagation();
+        handleEditCharacter(event, character);
+    });
     availableCardClone.addEventListener('click', (event) => handleCharacterSelection(event, type));
     availableContainer.appendChild(availableCardClone);
 
@@ -490,6 +531,7 @@ function init(){
     renderAvailableCharacters(enemyData, 'enemy');
     downloadCharacters(playersData);
     downloadEnemies(enemyData);
+    initTabs();
 }
 
 let playersData = localStorage.getItem('characters_player') ? JSON.parse(localStorage.getItem('characters_player')) : await getPlayersData();

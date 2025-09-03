@@ -61,6 +61,7 @@
             <select name="skill-targetType" class="skill-targetType" required>
                 <option value="enemy">Inimigo</option>
                 <option value="player">Aliado</option>
+                <option value="self">Si Mesmo</option>
             </select>
 
             <label for="skill-targetQuantity">Qtd. de Alvos:</label>
@@ -129,64 +130,94 @@
             </p>
             <p class="warning">NÃO ESQUEÇA DE SALVAR OS PERSONAGENS CRIADOS!</p>
 
+            <div class="configs-container">
+                <div id="battle-config">
+                    <h2>Configurações da Batalha</h2>
+                    <label for="battle-music">
+                        Música de Fundo:
+                        <select name="battle-music" id="battle-music">
+                            <option value="random">Aleatório</option>
+                        </select>
+                    </label>
+                    <label for="max-party-size">
+                        Tamanho Máximo do Grupo:
+                        <input type="number" id="max-party-size" name="max-party-size" min="0" max="4" value="2">
+                    </label>
+                    
 
-            <div id="battle-config">
-                <h2>Configurações da Batalha</h2>
-                <label for="battle-music">
-                    Música de Fundo:
-                    <select name="battle-music" id="battle-music">
-                        <option value="random">Aleatório</option>
-                    </select>
-                </label>
-                <label for="max-party-size">
-                    Tamanho Máximo do Grupo:
-                    <input type="number" id="max-party-size" name="max-party-size" min="0" max="4" value="2">
-                </label>
-                
+                    <label for="min-enemy-level">
+                        Quantidade de Inimigos:
+                        <input type="number" id="max-enemy-size" name="max-enemy-size" min="0" max="4" value="1">
+                    </label>
 
-                <label for="min-enemy-level">
-                    Quantidade de Inimigos:
-                    <input type="number" id="max-enemy-size" name="max-enemy-size" min="0" max="4" value="1">
-                </label>
-            </div>
 
-            <form id= "form-characters-selection" action="">
-                <h2>Seleção de Personagens</h2>
-                <div id="actors-container">
-                    <div class="party-actors"> 
-                        <h2> Membros da Equipe</h2>
-                        <div class="characters-container">
-                            <div class="available-characters-container">
-                            </div>
-                            <div class="selected-characters-container">
-                            </div>
-                        </div>
-                        <button class="add-button" id="add-member" type="button">Adicionar Personagem</button>
-                        <div class="import-export-characters">
-                            <a id="download-characters-anchor" href="">Salvar</a>
-                            <label for="upload-characters-input" class="upload-characters-label">Carregar</label>
-                            <input type="file" name="upload-characters-input" id="upload-characters-input" accept=".json"/>
-                        </div>
+                    <button class="interactive-button" id="start-button" type="button">INICIAR</button>
 
-                    </div>
-                    <div class="enemies-actors"> 
-                        <h2> Inimigos</h2>
-                        <div class="characters-container">
-                            <div class="available-characters-container">
-                            </div>
-                            <div class="selected-characters-container">
-                            </div>
-                        </div>
-                        <button class="add-button" id="add-enemy" type="button">Adicionar Inimigo</button>
-                        <div class="import-export-characters">
-                            <a id="download-enemies-anchor" href="">Salvar</a>
-                            <label for="upload-enemies-input" class="upload-characters-label">Carregar</label>
-                            <input type="file" name="upload-enemies-input" id="upload-enemies-input" accept=".json"/>
-                        </div>
-                    </div>
                 </div>
-                <button class="interactive-button" id="start-button" type="button">INICIAR</button>
-            </form>
+
+                <div class="selections-container">
+                    <div>
+                        <ul class="tabs-selection">
+                            <li class="tab active" data-target="actors">Personagens</li>
+                            <li class="tab" data-target="items-inventory">Itens</li>
+                        </ul>
+                    </div>
+
+                    <div class="tab-content active" id="actors">
+                        <h2>Seleção de Personagens</h2>
+                        <div id="actors-container">
+                            <div class="party-actors"> 
+                                <h2> Membros da Equipe</h2>
+                                <div class="characters-container">
+                                    <div class="available-characters-container">
+                                    </div>
+                                    <div class="selected-characters-container">
+                                    </div>
+                                </div>
+                                <button class="add-button" id="add-member" type="button">Adicionar Personagem</button>
+                                <div class="import-export-data">
+                                    <a id="download-characters-anchor" href="">Salvar</a>
+                                    <label for="upload-characters-input" class="upload-characters-label">Carregar</label>
+                                    <input type="file" name="upload-characters-input" id="upload-characters-input" accept=".json"/>
+                                </div>
+
+                            </div>
+                            <div class="enemies-actors"> 
+                                <h2> Inimigos</h2>
+                                <div class="characters-container">
+                                    <div class="available-characters-container">
+                                    </div>
+                                    <div class="selected-characters-container">
+                                    </div>
+                                </div>
+                                <button class="add-button" id="add-enemy" type="button">Adicionar Inimigo</button>
+                                <div class="import-export-data">
+                                    <a id="download-enemies-anchor" href="">Salvar</a>
+                                    <label for="upload-enemies-input" class="upload-characters-label">Carregar</label>
+                                    <input type="file" name="upload-enemies-input" id="upload-enemies-input" accept=".json"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="items-inventory">
+                        <h2>Seleção de Itens</h2>
+                        <div id="items-container">
+                            <div class="available-items-container">
+                            </div>
+                            <div class="selected-items-container">
+                            </div>
+                        </div>
+                        <button class="add-button" id="add-item" type="button">Adicionar Item</button>
+                        <div class="import-export-data">
+                            <a id="download-items-anchor" href="">Salvar</a>
+                            <label for="upload-items-input" class="upload-items-label">Carregar</label>
+                            <input type="file" name="upload-items-input" id="upload-items-input" accept=".json"/>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
         </div>
     </main>
 </body>
