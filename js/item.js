@@ -2,8 +2,8 @@ import { Action } from "./action.js";
 import { HUD } from "./hud.js";
 
 export class Item extends Action {
-    constructor(name, effects, quantity, targetType = 'player', targetQuantity = "single", duration = 0, value = 0, detail = '') {
-        super(name, 1, effects, targetType, targetQuantity, duration, value, detail);
+    constructor(name, cost, effects, quantity, targetType = 'player', targetQuantity = "single", duration = 0, value = 0, detail = '') {
+        super(name, cost, effects, targetType, targetQuantity, duration, value, detail);
         this.quantity = quantity;
     }
 
@@ -56,7 +56,7 @@ export class Item extends Action {
         });
 
         if(actionSuccess){
-            game.reduceItem(this.actionName, this.cost);
+            game.reduceItem(this.actionName, 1);
             game.changeActor();
         }
     }

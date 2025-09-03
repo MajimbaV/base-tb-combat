@@ -13,7 +13,15 @@
         <h3>Nome do Membro</h3>
         <p>HP: 100</p>
         <p>SP: 50</p>
-        <button class="edit-character" type="button">Editar</button>
+        <button class="edit-button" type="button">Editar</button>
+    </div>
+</template>
+
+<template id="template-item-card">
+    <div class="item-card">
+        <h3>Nome do Item</h3>
+        <p>Custo: 10</p>
+        <p>Efeito: Cura</p>
     </div>
 </template>
 
@@ -145,9 +153,14 @@
                     </label>
                     
 
-                    <label for="min-enemy-level">
+                    <label for="max-enemy-size">
                         Quantidade de Inimigos:
                         <input type="number" id="max-enemy-size" name="max-enemy-size" min="0" max="4" value="1">
+                    </label>
+
+                    <label for="max-gold-amount">
+                        Quantidade de Ouro:
+                        <input type="number" id="max-gold-amount" name="max-gold-amount" min="0" max="500" value="100">
                     </label>
 
 
@@ -202,13 +215,14 @@
 
                     <div class="tab-content" id="items-inventory">
                         <h2>Seleção de Itens</h2>
+                        <p>Ouro: <span id="gold-amount">100g</span></p>
                         <div id="items-container">
                             <div class="available-items-container">
                             </div>
                             <div class="selected-items-container">
                             </div>
                         </div>
-                        <button class="add-button" id="add-item" type="button">Adicionar Item</button>
+                        <!-- <button class="add-button" id="add-item" type="button">Adicionar Item</button> -->
                         <div class="import-export-data">
                             <a id="download-items-anchor" href="">Salvar</a>
                             <label for="upload-items-input" class="upload-items-label">Carregar</label>

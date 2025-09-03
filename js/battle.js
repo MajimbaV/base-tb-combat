@@ -117,6 +117,7 @@ function createPlayerInventory(items = []) {
     items.forEach(item => {
         const newItem = new Item(
             item.name,
+            item.cost,
             item.effects,
             item.quantity,
             item.target_type,
@@ -140,7 +141,7 @@ const enemyData = await getEnemyData();
 const itemsData = await getItemsData();
 const playerParty = createPlayerParty(sessionStorage.getItem('usedParty') ? JSON.parse(sessionStorage.getItem('usedParty')) : chooseRandomCharacters(pcData, 3));
 const enemyParty = createEnemyParty(sessionStorage.getItem('usedEnemies') ? JSON.parse(sessionStorage.getItem('usedEnemies')) : chooseRandomCharacters(enemyData, 2));
-const playerItems = createPlayerInventory(chooseRandomItems(itemsData, 5));
+const playerItems = createPlayerInventory(sessionStorage.getItem('usedItems') ? JSON.parse(sessionStorage.getItem('usedItems')) : chooseRandomItems(itemsData, 5));
 
 const game = new Game([...playerParty, ...enemyParty], playerItems);
 

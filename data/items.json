@@ -1,8 +1,9 @@
 [
     {
         "name": "Poção de Vida",
+        "cost": 10,
         "effects": ["heal"],
-        "quantity": 2,
+        "quantity": 1,
         "target_type": "player",
         "target_quantity": 1,
         "duration": 0,
@@ -11,6 +12,7 @@
     },
     {
         "name": "Poção de Mana",
+        "cost": 8,
         "effects": ["recovery"],
         "quantity": 1,
         "target_type": "player",
@@ -21,6 +23,7 @@
     },
     {
         "name": "Elixir",
+        "cost": 15,
         "effects": ["heal", "recovery"],
         "quantity": 1,
         "target_type": "player",

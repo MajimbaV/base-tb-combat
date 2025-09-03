@@ -10,6 +10,7 @@ const startGameButton = document.getElementById('start-button');
 
 const maxPartySizeInput = document.getElementById('max-party-size');
 const maxEnemySizeInput = document.getElementById('max-enemy-size');
+const maxGoldAmountInput = document.getElementById('max-gold-amount');
 
 const downloadCharactersAnchor = document.getElementById('download-characters-anchor');
 const uploadCharactersInput = document.getElementById('upload-characters-input');
@@ -61,6 +62,14 @@ async function getEnemyData() {
     return enemyCharacters;
 }
 
+async function getItemData(){
+    const itemsData = "./data/items.json";
+    const response = await fetch(itemsData);
+    const items = await response.json();
+
+    return items;
+}
+
 function renderAvailableCharacters(characters, type='player') {
     let containerType = 'party-actors';
     if(type === 'enemy') {
@@ -75,8 +84,8 @@ function renderAvailableCharacters(characters, type='player') {
         const cardFragment = cardTemplate.content.cloneNode(true);
         const cardDiv = cardFragment.querySelector('.character-card');
         cardDiv.querySelector('h3').textContent = character.name;
-        cardDiv.querySelector('.edit-character').id = `edit-${character.id}`;
-        cardDiv.querySelector('.edit-character').addEventListener('click', (event) =>  {
+        cardDiv.querySelector('.edit-button').id = `edit-${character.id}`;
+        cardDiv.querySelector('.edit-button').addEventListener('click', (event) =>  {
             event.stopPropagation();
             handleEditCharacter(event, character);
         });
@@ -123,8 +132,8 @@ function handleCharacterSelection(event, type, character) {
     // Adiciona o personagem à div de selecionados
     const selectedContainer = container.querySelector('.selected-characters-container');
     const selectedCardClone = document.importNode(selectedCard, true);
-    selectedCardClone.querySelector('.edit-character').id = `edit-${character.id}`;
-    selectedCardClone.querySelector('.edit-character').addEventListener('click', (event) =>  {
+    selectedCardClone.querySelector('.edit-button').id = `edit-${character.id}`;
+    selectedCardClone.querySelector('.edit-button').addEventListener('click', (event) =>  {
         event.stopPropagation();
         handleEditCharacter(event, character);
     });
@@ -164,8 +173,8 @@ function handleCharacterRemoval(event, type = 'player', character){
     // Adiciona o personagem de volta à lista de disponíveis
     const availableContainer = container.querySelector('.available-characters-container');
     const availableCardClone = document.importNode(removedCard, true);
-    availableCardClone.querySelector('.edit-character').id = `edit-${character.id}`;
-    availableCardClone.querySelector('.edit-character').addEventListener('click', (event) =>  {
+    availableCardClone.querySelector('.edit-button').id = `edit-${character.id}`;
+    availableCardClone.querySelector('.edit-button').addEventListener('click', (event) =>  {
         event.stopPropagation();
         handleEditCharacter(event, character);
     });
@@ -388,6 +397,109 @@ function editCharacter(character){
 }
 
 
+function renderItems(items){
+    const container = document.querySelector('#items-container');
+    const avaliableContainer = container.querySelector('.available-items-container');
+    const template = document.querySelector('#template-item-card');
+
+    items.forEach(item => {
+        const itemFragment = template.content.cloneNode(true);
+        const itemCard = itemFragment.querySelector('.item-card');
+        itemCard.querySelector('h3').textContent = item.name;
+        itemCard.querySelector('p:nth-of-type(1)').textContent = `Custo: ${item.cost}`;
+        itemCard.querySelector('p:nth-of-type(2)').textContent = `Efeito: ${item.effects.join(", ")}`;
+
+        itemCard.addEventListener('click', (event) => handleItemSelection(event, item));
+        avaliableContainer.appendChild(itemCard);
+    });
+}
+
+function handleItemSelection(event, item){
+    let gold = parseInt(document.querySelector('#gold-amount').textContent.replace("g", "")) || 0;
+    const selectedCard = event.currentTarget;
+    const itemCost = parseInt(selectedCard.querySelector('p:nth-of-type(1)').textContent.replace("Custo: ", ""));
+    const itemName = selectedCard.querySelector('h3').textContent;
+
+    const container = document.querySelector('#items-container');
+    const selectedContainer = container.querySelector('.selected-items-container');
+
+    if (gold < itemCost) {
+        alert("Você não tem ouro suficiente para comprar este item.");
+        return;
+    }
+
+    if(selectedItems.some(item => item.name === itemName)){
+        const existingItem = selectedItems.find(item => item.name === itemName);
+        existingItem.quantity += 1;
+
+        selectedContainer.querySelectorAll('.item-card').forEach(card => {
+            if(card.id === `selected-${itemName}`){
+                const itemNameElement = card.querySelector('h3');
+                itemNameElement.textContent = itemName + ` (x${existingItem.quantity})`;
+            }
+        });
+        updateGold(itemCost);
+        return;
+    }
+
+    // Clona o card e adiciona à lista de selecionados
+    const selectedCardClone = document.importNode(selectedCard, true);
+    selectedCardClone.id = `selected-${itemName}`;
+    selectedCardClone.addEventListener('click', handleItemRemoval);
+    selectedContainer.appendChild(selectedCardClone);
+    selectedItems.push({ name: itemName, cost: itemCost , quantity: 1});
+    updateGold(itemCost);
+}
+
+function handleItemRemoval(event){
+    const selectedCard = event.currentTarget;
+    const itemCost = parseInt(selectedCard.querySelector('p:nth-of-type(1)').textContent.replace("Custo: ", ""));
+    const itemName = selectedCard.id.replace("selected-", "");
+
+    const container = document.querySelector('#items-container');
+    const selectedContainer = container.querySelector('.selected-items-container');
+
+    if(selectedItems.some(item => item.name === itemName)){
+        const existingItem = selectedItems.find(item => item.name === itemName);
+        existingItem.quantity -= 1;
+
+        selectedCard.querySelector("h3").textContent = itemName + ` (x${existingItem.quantity})`;
+
+        if(existingItem.quantity === 0){
+            const index = selectedItems.findIndex(item => item.name === itemName);
+            selectedItems.splice(index, 1);
+            selectedContainer.removeChild(selectedCard);
+        }
+
+        updateGold(-itemCost);
+        return;
+    }
+}
+
+
+
+function checkGoldAmount(){
+    const maxgoldAmountInput = document.getElementById('max-gold-amount');
+    const maxgoldAmount = parseInt(maxgoldAmountInput.value);
+    if (isNaN(maxgoldAmount) || maxgoldAmount < 0 || maxgoldAmount > 500) {
+        alert("Por favor, insira uma quantidade válida de ouro.");
+        maxgoldAmountInput.value = 0;
+        return;
+    }
+
+    const goldAmount = document.getElementById('gold-amount')
+    if(selectedItems.length == 0){
+        goldAmount.textContent = maxgoldAmount + "g";
+    }
+}
+
+function updateGold(itemCost){
+    const goldAmount = document.getElementById('gold-amount');
+    const currentGold = parseInt(goldAmount.textContent.replace("g", "")) || 0;
+    goldAmount.textContent = (currentGold - itemCost) + "g";
+}
+
+
 function storeCharacters(characterData, type='player') {
     localStorage.setItem(`characters_${type}`, JSON.stringify(characterData));
 }
@@ -456,6 +568,10 @@ function getCharacter(characterName, characters){
     return characters.find(character => character.name === characterName);
 }
 
+function getItem(itemName, items){
+    return items.find(item => item.name === itemName);
+}
+
 function chooseRandomCharacters(charactersData, number=1) {
     const randomCharacters = []
     while(randomCharacters.length < number) {
@@ -466,9 +582,30 @@ function chooseRandomCharacters(charactersData, number=1) {
     return randomCharacters;
 }
 
+function chooseRandomItems(itemsData, gold, acc = []) {
+    if (gold <= 0) return acc;
+
+    const randomIndex = Math.floor(Math.random() * itemsData.length);
+    const item = itemsData[randomIndex];
+
+    if (item.cost > gold) {
+        return acc;
+    }
+
+    const found = acc.find(it => it.name === item.name);
+    if(found){
+        found.quantity++;
+    } else {
+        acc.push({...item, quantity: 1});
+    }
+    return chooseRandomItems(itemsData, gold - item.cost, acc);
+}
+
+
 function startGame(){
     const usedParty = [];
     const usedEnemies = [];
+    const usedItems = [];
 
     if(selectedParty.length === 0) {
         usedParty.push(...chooseRandomCharacters(playersData, parseInt(maxPartySizeInput.value)));
@@ -476,6 +613,10 @@ function startGame(){
 
     if(selectedEnemies.length === 0) {
         usedEnemies.push(...chooseRandomCharacters(enemyData, parseInt(maxEnemySizeInput.value)));
+    }
+
+    if(selectedItems.length === 0) {
+        usedItems.push(...chooseRandomItems(itemsData, parseInt(maxGoldAmountInput.value)));
     }
 
     selectedParty.forEach(character => {
@@ -492,8 +633,18 @@ function startGame(){
         }
     });
 
+    selectedItems.forEach(item => {
+        const itemData = getItem(item.name, itemsData);
+        if (itemData) {
+            itemData.quantity = item.quantity;
+            usedItems.push(itemData);
+        }
+    });
+
+
     sessionStorage.setItem('usedParty', JSON.stringify(usedParty));
     sessionStorage.setItem('usedEnemies', JSON.stringify(usedEnemies));
+    sessionStorage.setItem('usedItems', JSON.stringify(usedItems));
     sessionStorage.setItem('battleMusic', document.getElementById('battle-music').value);
     window.location.href = 'battle.html';
 }
@@ -522,6 +673,7 @@ function renderEventListeners(){
     startGameButton.addEventListener('click', startGame);
     uploadCharactersInput.addEventListener('change', loadCharacters);
     uploadEnemiesInput.addEventListener('change', loadEnemies);
+    maxGoldAmountInput.addEventListener('change', checkGoldAmount);
 }
 
 function init(){
@@ -529,6 +681,7 @@ function init(){
     populateMusicSelection();
     renderAvailableCharacters(playersData);
     renderAvailableCharacters(enemyData, 'enemy');
+    renderItems(itemsData);
     downloadCharacters(playersData);
     downloadEnemies(enemyData);
     initTabs();
@@ -536,6 +689,8 @@ function init(){
 
 let playersData = localStorage.getItem('characters_player') ? JSON.parse(localStorage.getItem('characters_player')) : await getPlayersData();
 let enemyData = localStorage.getItem('characters_enemy') ? JSON.parse(localStorage.getItem('characters_enemy')) : await getEnemyData();
+let itemsData = localStorage.getItem('items') ? JSON.parse(localStorage.getItem('items')) : await getItemData();
 const selectedParty = [];
 const selectedEnemies = [];
+const selectedItems = [];
 init();
