@@ -21,6 +21,14 @@ async function getEnemyData() {
     return enemyCharacters;
 }
 
+async function getItemsData() {
+    const itemsData = "./data/items.json";
+    const response = await fetch(itemsData);
+    const items = await response.json();
+
+    return items;
+}
+
 function chooseRandomCharacters(charactersData, number=1) {
     const randomCharacters = []
     while(randomCharacters.length < number) {
@@ -31,6 +39,20 @@ function chooseRandomCharacters(charactersData, number=1) {
     return randomCharacters;
 }
 
+function chooseRandomItems(itemsData, number=1) {
+    const randomItems = []
+    for(let i = 0; i < number; i++){
+        const randomIndex = Math.floor(Math.random() * itemsData.length);
+        const item = itemsData[randomIndex];
+        const found = randomItems.find(it => it.name === item.name);
+        if(found){
+            found.quantity++;
+        } else {
+            randomItems.push({...item, quantity: 1});
+        }
+    }
+    return randomItems;
+}
 
 function createPlayerParty(characters = []){
     const party = [];
@@ -88,18 +110,37 @@ function createEnemyParty(characters = []){
     return party;
 }
 
-const playerItems = [
-    new Item('Poção de Vida', ['heal'], 1, 'player', 1, 0, 30, "Uma poção que restaura 30 HP."),
-    new Item('Poção de Mana', ['recovery'], 1, 'player', 1, 0, 20, "Uma poção que restaura 20 MP."),
-    new Item('Elixir', ['heal', 'recovery'], 1, 'player', 1, 0, 50, "Um elixir que restaura 50 HP e MP."),
-]
+
+function createPlayerInventory(items = []) {
+    const inventory = [];
+
+    items.forEach(item => {
+        const newItem = new Item(
+            item.name,
+            item.effects,
+            item.quantity,
+            item.target_type,
+            item.target_quantity,
+            item.duration,
+            item.value,
+            item.details
+        );
+        inventory.push(newItem);
+    });
+
+    return inventory;
+}
+
+
 
 const default_volume = 0.2;
 
 const pcData = await getPlayersData();
 const enemyData = await getEnemyData();
+const itemsData = await getItemsData();
 const playerParty = createPlayerParty(sessionStorage.getItem('usedParty') ? JSON.parse(sessionStorage.getItem('usedParty')) : chooseRandomCharacters(pcData, 3));
 const enemyParty = createEnemyParty(sessionStorage.getItem('usedEnemies') ? JSON.parse(sessionStorage.getItem('usedEnemies')) : chooseRandomCharacters(enemyData, 2));
+const playerItems = createPlayerInventory(chooseRandomItems(itemsData, 5));
 
 const game = new Game([...playerParty, ...enemyParty], playerItems);
 

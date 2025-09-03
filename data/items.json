@@ -1,0 +1,32 @@
+[
+    {
+        "name": "Poção de Vida",
+        "effects": ["heal"],
+        "quantity": 2,
+        "target_type": "player",
+        "target_quantity": 1,
+        "duration": 0,
+        "value": 30,
+        "details": "Uma poção que restaura 30 HP."
+    },
+    {
+        "name": "Poção de Mana",
+        "effects": ["recovery"],
+        "quantity": 1,
+        "target_type": "player",
+        "target_quantity": 1,
+        "duration": 0,
+        "value": 20,
+        "details": "Uma poção que restaura 20 MP."
+    },
+    {
+        "name": "Elixir",
+        "effects": ["heal", "recovery"],
+        "quantity": 1,
+        "target_type": "player",
+        "target_quantity": 1,
+        "duration": 0,
+        "value": 50,
+        "details": "Um elixir que restaura 50 HP e MP."
+    }
+]
