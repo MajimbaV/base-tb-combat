@@ -47,7 +47,7 @@ function setActiveTab(target){
 
 
 async function getPlayersData(){
-    const charactersData = "./data/playable_characters.json";
+    const charactersData = "/data/playable_characters.json";
     const response = await fetch(charactersData);
     const playersCharacters = await response.json();
 
@@ -55,7 +55,7 @@ async function getPlayersData(){
 }
 
 async function getEnemyData() {
-    const charactersData = "./data/enemy_characters.json";
+    const charactersData = "/data/enemy_characters.json";
     const response = await fetch(charactersData);
     const enemyCharacters = await response.json();
 
@@ -63,7 +63,7 @@ async function getEnemyData() {
 }
 
 async function getItemData(){
-    const itemsData = "./data/items.json";
+    const itemsData = "/data/items.json";
     const response = await fetch(itemsData);
     const items = await response.json();
 
@@ -650,7 +650,7 @@ function startGame(){
 }
 
 async function populateMusicSelection(){
-    const musicList = await fetch('./static/music/musicList.json').then(response => response.json());
+    const musicList = await fetch('/static/music/musicList.json').then(response => response.json());
     const battleMusicSelect = document.getElementById('battle-music');
 
     musicList.forEach(music => {
