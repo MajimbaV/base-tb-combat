@@ -1,5 +1,10 @@
 {
+  "name": "base-tb-combat",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Simple multiplayer turn-based combat simulator",
   "dependencies": {
-    "express": "^4.22.1"
+    "express": "^4.22.1",
+    "socket.io": "^4.8.3"
   }
 }
