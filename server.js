@@ -1,7 +1,7 @@
 import express from 'express';
 import { createServer } from 'http';
 import { Server } from 'socket.io' 
-import { Game } from './game.js';
+// import { Game } from './game.js';
 
 
 const STATUSES = {
@@ -17,6 +17,8 @@ const PREVILEGES = {
     2: 'spectator'
 }
 
+
+const rooms = new Map();
 const ROOM_LIMIT = 2;
 
 function checkAllPlayersReady(roomId){
@@ -39,27 +41,39 @@ const io = new Server(server);
 app.use(express.static('public'));
 
 app.get('/', (req, res) => {
-    res.send('Hello, World!');
+    res.sendFile(__dirname + '/public/index.html');
 });
 
-rooms = new Map();
+app.get('/lobby/:roomId', (req, res) => {
+    const { roomId } = req.params;
+    console.log(`Salas disponíveis: ${[...rooms.keys()].join(', ')}`);
+    if (!rooms.has(roomId)) {
+        return res.status(404).send('Sala não encontrada!');
+    }
 
+    if(rooms.get(roomId).players.length >= ROOM_LIMIT){
+        return res.status(403).send('Sala cheia! Tente outra sala.');
+    }
+    
+    res.sendFile(import.meta.dirname + '/public/lobby.html');
+});
+
+
+app.post('/create-room/:userId', (req, res) => {
+    const { userId } = req.params;
+    const roomId = Math.random().toString(36).substring(2, 8).toUpperCase();
+    if (rooms.has(roomId)) {
+        return res.status(500).send('Erro ao criar sala! Tente novamente.');
+    }
+    console.log(`Criando sala ${roomId} para usuário ${userId}`);
+    rooms.set(roomId, { host: userId, players: [] });
+    res.json({ roomId });
+});
+
+
+// Socket.IO Handlers
 io.on('connection', (socket) => {
     console.log(`Usuário conectado: ${socket.id}`);
-
-    socket.on('createRoom', (username) => {
-        const roomId = Math.random().toString(36).substring(2, 8).toUpperCase();
-        rooms.set(roomId, { host: socket.id, players: [] });
-        
-        socket.data.username = username;
-        socket.data.status = STATUSES[0];
-        socket.data.previlege = PREVILEGES[0];
-        
-        socket.join(roomId);
-        rooms.get(roomId).players.push(socket.id);
-
-        socket.emit('roomCreated', { roomId, username });
-    });
 
     socket.on('joinRoom', (joinData) => {
         const { roomId, username, status } = joinData;
@@ -72,7 +86,11 @@ io.on('connection', (socket) => {
 
         socket.data.username = username;
         socket.data.status = STATUSES[status] || STATUSES[0];
-        socket.data.previlege = PREVILEGES[status] || PREVILEGES[1];
+        if (room.host === username) {
+            socket.data.previlege = PREVILEGES[0];
+        } else {
+            socket.data.previlege = PREVILEGES[1];
+        }
 
         socket.join(roomId);
         rooms.get(roomId).players.push(socket.id);
@@ -118,6 +136,10 @@ io.on('connection', (socket) => {
             if(room.players.includes(socket.id)){
                 room.players = room.players.filter(playerId => playerId !== socket.id);
                 socket.to(roomId).emit('serverMessage', `${socket.data.username} saiu da sala!`);
+                if(room.players.length === 0){
+                    rooms.delete(roomId);
+                    console.log(`Sala ${roomId} deletada por estar vazia.`);
+                }
             }
         });
     });
