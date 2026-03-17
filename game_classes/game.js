@@ -41,7 +41,7 @@ export class Game {
         }
     }
 
-    getTurnCount() {
+    get turnCount() {
         return this.turnCount;
     }
 
